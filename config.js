@@ -9,7 +9,7 @@ window.MALE_CONFIG = {
   // Google Analytics 4, propriedade no nome da Male. Formato: 'G-ABC123XYZ9'
   GA4_ID: 'G-L8N08QEPNH',
   // Pixel (conjunto de dados) da Meta no Business 1375180852689109. Só números: '123456789012345'
-  PIXEL_ID: '',
+  PIXEL_ID: '1502682808595234',
   // Opcional: contêiner do Google Tag Manager ('GTM-ABC1234').
   // Se preenchido, a página carrega SÓ o GTM e manda os eventos para o dataLayer;
   // o GA4 e o Pixel passam a ser configurados dentro do GTM (os dois campos acima ficam vazios).
