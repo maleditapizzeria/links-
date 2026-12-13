@@ -7,7 +7,7 @@ window.MALE_CONFIG = {
 
   /* ---------- 1. MEDIÇÃO (cole os IDs aqui) ---------- */
   // Google Analytics 4, propriedade no nome da Male. Formato: 'G-ABC123XYZ9'
-  GA4_ID: '',
+  GA4_ID: 'G-L8N08QEPNH',
   // Pixel (conjunto de dados) da Meta no Business 1375180852689109. Só números: '123456789012345'
   PIXEL_ID: '',
   // Opcional: contêiner do Google Tag Manager ('GTM-ABC1234').
