@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidade · Maledita Pizzeria</title>
+<meta name="description" content="Como a página da Maledita Pizzeria usa cookies e dados de navegação, e como mudar sua escolha.">
+<link rel="canonical" href="https://maleditapizzeria.com/privacidade.html">
+<meta name="theme-color" content="#184967">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<style>
+@font-face{font-family:"Male Display";src:url(assets/display.woff) format("woff");font-display:swap}
+@font-face{font-family:"Male Mono";src:url(assets/mono-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Male Mono";src:url(assets/mono-bold.woff) format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Male Mono","Logic Monospace","Courier Prime",monospace;background:#fff;color:#184967;line-height:1.55;font-size:15px}
+main{max-width:640px;margin:0 auto;padding:28px 20px 60px}
+.previa{background:#dc5960;color:#184967;font-weight:700;font-size:12px;text-transform:uppercase;text-align:center;padding:6px 12px}
+a{color:#184967;font-weight:700}
+.voltar{display:inline-block;margin-bottom:22px}
+.voltar img{width:180px}
+h1{font-family:"Male Display","PF Fuel Grime","Bebas Neue",Impact,sans-serif;font-weight:400;font-size:48px;line-height:.9;color:#dc5960;text-transform:uppercase}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:1px;margin:26px 0 6px;padding-top:12px;border-top:2px dotted #0d8c7f}
+p,li{margin-top:8px}
+ul{padding-left:20px}
+.data{margin-top:10px;font-size:13px}
+button{font:inherit;font-weight:700;color:#fff;background:#184967;border:0;border-radius:10px;padding:12px 16px;cursor:pointer;margin-top:10px}
+</style>
+</head>
+<body>
+<p class="previa">Prévia · texto para revisão da Jennifer ou do jurídico antes de publicar</p>
+<main>
+  <a class="voltar" href="./"><img src="assets/logo-horizontal-320.png" width="320" height="115" alt="Voltar para a página da Maledita"></a>
+  <h1>Política de privacidade</h1>
+  <p class="data">Atualizada em [data do lançamento].</p>
+
+  <h2>Quem somos</h2>
+  <p>Esta página (maleditapizzeria.com) é da Maledita Pizzeria Napoletana Ltda, CNPJ 38.209.512/0001-35, com unidades na Praia da Costa (Castanheiras) e na Praia de Itaparica, em Vila Velha/ES.</p>
+
+  <h2>O que coletamos</h2>
+  <p>A página não tem formulário e não pede nome, telefone ou e-mail. Se você <b>aceitar os cookies</b>, usamos duas ferramentas de medição:</p>
+  <ul>
+    <li><b>Google Analytics</b> (Google): páginas vistas, links clicados, tipo de aparelho e navegador, cidade aproximada e de onde você veio (por exemplo, a bio do Instagram ou um anúncio).</li>
+    <li><b>Pixel da Meta</b> (Facebook e Instagram): os mesmos cliques, para medir e melhorar nossos anúncios e mostrar novidades da Male a quem já visitou a página.</li>
+  </ul>
+  <p>Se você recusar, nenhuma dessas ferramentas é carregada. Guardamos no seu navegador só a sua escolha, por até 12 meses.</p>
+
+  <h2>Para que usamos</h2>
+  <p>Para saber quais caminhos (reserva, iFood, retirada, cardápio, WhatsApp) as pessoas mais usam em cada unidade e de onde elas chegam, e assim melhorar a comunicação e os anúncios da Male. A base legal é o seu consentimento (Lei 13.709/2018, LGPD, art. 7º, I).</p>
+
+  <h2>Com quem compartilhamos</h2>
+  <p>Os dados de medição são tratados pelo Google e pela Meta, de acordo com as políticas de privacidade dessas empresas, e podem ser armazenados fora do Brasil. Não vendemos dados.</p>
+
+  <h2>Links para outros sites</h2>
+  <p>Reserva (Dionísio), delivery (iFood), retirada e cardápio (Takeat), mapa (Google Maps) e WhatsApp são serviços de outras empresas, com políticas próprias.</p>
+
+  <h2>Seus direitos</h2>
+  <p>Você pode pedir acesso, correção ou exclusão dos seus dados e tirar o consentimento a qualquer momento. Fale com a gente pelo WhatsApp <a href="https://wa.me/5527993128867">(27) 99312-8867</a>.</p>
+  <button type="button" id="mudar">Mudar minha escolha de cookies</button>
+</main>
+<script>
+document.getElementById('mudar').addEventListener('click', function () {
+  try { localStorage.removeItem('male_consentimento_v1'); } catch (e) {}
+  location.href = './';
+});
+</script>
+</body>
+</html>

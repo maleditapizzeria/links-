@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maledita Pizzeria Napoletana · Vila Velha</title>
+<meta name="description" content="Reserve sua mesa, peça no iFood ou para retirar e veja o cardápio das duas Males: Castanheiras, na Praia da Costa, e Itaparica, em Vila Velha.">
+<link rel="canonical" href="https://maleditapizzeria.com/">
+<meta name="theme-color" content="#184967">
+<!-- Verificação do domínio no Business da Meta (cole o código quando a Jennifer gerar): -->
+<!-- <meta name="facebook-domain-verification" content="COLE_AQUI"> -->
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Maledita Pizzeria Napoletana">
+<meta property="og:title" content="Maledita Pizzeria Napoletana · Vila Velha">
+<meta property="og:description" content="Reserva, iFood, retirada e cardápio das duas Males, em Vila Velha.">
+<meta property="og:url" content="https://maleditapizzeria.com/">
+<meta property="og:image" content="https://maleditapizzeria.com/assets/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pizza de parma e rúcula com taças de vinho e o logo da Maledita">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/display.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="assets/mono-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" as="image" href="assets/foto-abertura-640.webp" imagesrcset="assets/foto-abertura-640.webp 640w, assets/foto-abertura-1080.webp 1080w" imagesizes="(min-width: 560px) 560px, 100vw">
+
+<!-- Consentimento: tudo NEGADO por padrão (Consent Mode v2). Nada de Google ou Meta carrega antes do aceite. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {ad_storage:'denied', analytics_storage:'denied', ad_user_data:'denied', ad_personalization:'denied', wait_for_update: 500});
+document.documentElement.className = 'js';
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://maleditapizzeria.com/#marca",
+      "name": "Maledita Pizzeria Napoletana",
+      "url": "https://maleditapizzeria.com/",
+      "logo": "https://maleditapizzeria.com/assets/logo-quadrado-512.png",
+      "sameAs": ["https://www.instagram.com/maleditapizzeria/"]
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "https://maleditapizzeria.com/#castanheiras",
+      "name": "Maledita Pizzeria Napoletana · Castanheiras",
+      "parentOrganization": {"@id": "https://maleditapizzeria.com/#marca"},
+      "image": "https://maleditapizzeria.com/assets/compartilhar.jpg",
+      "servesCuisine": ["Pizza", "Italiana"],
+      "address": {"@type": "PostalAddress", "streetAddress": "R. Rio Branco, 97", "addressLocality": "Vila Velha", "addressRegion": "ES", "addressCountry": "BR"},
+      "menu": "https://cardapio.takeat.app/maleditacastanheiras",
+      "acceptsReservations": "https://reservation-dionisio-crm.web.app/maledita-pizzeria"
+    },
+    {
+      "@type": "Restaurant",
+      "@id": "https://maleditapizzeria.com/#itaparica",
+      "name": "Maledita Pizzeria Napoletana · Itaparica",
+      "parentOrganization": {"@id": "https://maleditapizzeria.com/#marca"},
+      "image": "https://maleditapizzeria.com/assets/compartilhar.jpg",
+      "servesCuisine": ["Pizza", "Italiana"],
+      "address": {"@type": "PostalAddress", "streetAddress": "Av. Saturnino Rangel Mauro, 680, loja 02", "addressLocality": "Vila Velha", "addressRegion": "ES", "addressCountry": "BR"},
+      "menu": "https://cardapio.takeat.app/maleditaitaparica",
+      "acceptsReservations": "https://reservation-dionisio-crm.web.app/maledita-pizzeria-itaparica"
+    }
+  ]
+}
+</script>
+
+<style>
+/* Fontes: PRÉVIA com Bebas Neue e Courier Prime. Trocar pelos arquivos oficiais
+   PF Fuel Grime e Logic Monospace (com licença web) em /assets antes do lançamento. */
+@font-face{font-family:"Male Display";src:url(assets/display.woff) format("woff");font-display:swap}
+@font-face{font-family:"Male Mono";src:url(assets/mono-regular.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Male Mono";src:url(assets/mono-bold.woff) format("woff");font-weight:700;font-display:swap}
+
+:root{
+  --azul:#184967; --azul-fundo:#143f59; --coral:#dc5960; --verde:#0d8c7f; --nevoa:#c0cfd8; --branco:#fff;
+  --display:"Male Display","PF Fuel Grime","Bebas Neue",Impact,"Arial Narrow",sans-serif;
+  --mono:"Male Mono","Logic Monospace","Courier Prime","Courier New",monospace;
+  --inclina:1.5deg;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;background:var(--azul)}
+body{font-family:var(--mono);font-size:16px;line-height:1.45;color:var(--branco);background:var(--azul);min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+.pagina{max-width:560px;margin:0 auto;overflow:hidden}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Faixa de prévia */
+.previa{display:none;background:var(--coral);color:var(--azul);font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;text-align:center;padding:6px 12px}
+.em-previa .previa{display:block}
+.pendente{display:none}
+.em-previa .pendente{display:inline-block;border:1px dashed var(--coral);color:var(--coral);font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:1px 6px;margin-left:4px;vertical-align:middle}
+
+/* Abertura: foto com a borda inclinada do promocional */
+.abertura{position:relative}
+.abertura picture img{width:100%;aspect-ratio:1467/1202;object-fit:cover;clip-path:polygon(0 0,100% 0,100% 92%,0 100%)}
+.marca{text-align:center;padding:4px 24px 0;margin-top:-6px}
+.marca h1 img{width:min(78%,340px);margin:0 auto}
+.marca p{margin-top:10px;color:var(--nevoa);font-size:15px}
+
+/* Bloco "hoje" (faixa névoa, como no promocional) */
+.hoje{margin:28px 0 0;background:var(--nevoa);color:var(--azul);padding:30px 24px 26px;
+  clip-path:polygon(0 3%,100% 0,100% 97%,0 100%)}
+.hoje .rotulo{font-weight:700;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+.hoje .dia{font-family:var(--display);font-size:72px;line-height:.85;color:var(--coral);text-transform:uppercase;margin:6px 0 14px;letter-spacing:.5px}
+.hoje ul{list-style:none;display:grid;gap:12px}
+.hoje li{border-top:2px dotted var(--verde);padding-top:10px}
+.hoje .unid{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:15px}
+.hoje .estado{font-size:15px}
+.hoje .promo{font-family:var(--display);font-size:34px;line-height:.95;color:var(--azul);text-transform:uppercase;margin-top:4px}
+.hoje .regra{font-size:14px;margin-top:2px}
+.hoje .aviso{font-size:12px;font-weight:700;margin-top:14px;text-transform:uppercase;letter-spacing:.5px}
+
+/* Escolha da Male */
+.escolha{padding:34px 20px 8px}
+.escolha h2,.agenda h2,.contato h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:44px;line-height:.9;color:var(--nevoa);letter-spacing:.5px}
+.seletor{display:none}
+.js .seletor{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:18px 0 6px;border:2px solid var(--nevoa)}
+.seletor button{font:inherit;cursor:pointer;background:transparent;color:var(--nevoa);border:0;padding:12px 8px;text-align:center;-webkit-tap-highlight-color:transparent}
+.seletor button b{display:block;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:15px}
+.seletor button span{display:block;font-size:12px}
+.seletor button[aria-selected="true"]{background:var(--nevoa);color:var(--azul)}
+.unidade{padding-top:18px}
+.js .unidade[hidden]{display:none}
+.unidade h3{font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:14px;color:var(--nevoa);margin-bottom:12px}
+.js .unidade h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fechada{display:none;font-size:14px;color:var(--azul);background:var(--nevoa);padding:8px 12px;margin-bottom:12px;font-weight:700}
+.fechada.ativa{display:block}
+
+/* Chamada principal: caixa branca (radius-caixa do rótulo) */
+.reservar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--branco);color:var(--azul);text-decoration:none;
+  border-radius:20px;padding:18px 20px;min-height:64px}
+.reservar b{font-family:var(--display);font-weight:400;font-size:34px;line-height:.9;text-transform:uppercase;color:var(--azul)}
+.reservar small{display:block;font-size:13px;margin-top:4px}
+.reservar svg{flex:none;color:var(--coral)}
+.reservar:active{transform:translateY(1px)}
+
+/* Lista no padrão do cardápio: nome, pontilhado, seta */
+.lista{list-style:none;margin-top:10px}
+.lista a{display:flex;align-items:flex-end;gap:10px;text-decoration:none;padding:16px 2px;min-height:56px}
+.lista li+li a{border-top:1px solid rgba(192,207,216,.18)}
+.lista .nome{font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:16px;line-height:1.2}
+.lista .nome small{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--nevoa);margin-top:3px}
+.lista .pontos{flex:1;border-bottom:3px dotted var(--verde);margin-bottom:6px;min-width:20px}
+.lista svg{flex:none;color:var(--coral);margin-bottom:2px}
+.lista a:active .nome{color:var(--nevoa)}
+
+/* Contato */
+.contato{padding:30px 20px 4px}
+.contato .lista{margin-top:6px}
+
+/* Agenda da semana */
+.agenda{margin-top:34px;padding:34px 20px 30px;background:var(--azul-fundo);clip-path:polygon(0 0,100% 2%,100% 100%,0 100%)}
+.agenda .sub{color:var(--nevoa);font-size:15px;margin-top:8px}
+.semana{list-style:none;margin-top:18px}
+.semana li{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;padding:12px 10px;border-top:2px dotted rgba(13,140,127,.8)}
+.semana li.hoje-linha{background:var(--nevoa);color:var(--azul);border-top-color:transparent}
+.semana .d{font-family:var(--display);font-size:30px;line-height:.9;text-transform:uppercase;color:var(--nevoa)}
+.semana .hoje-linha .d{color:var(--coral)}
+.semana .u{font-size:14px;grid-column:2}
+.semana .u b{font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.semana .fech{opacity:.75}
+.agenda .aviso{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--nevoa);margin-top:16px}
+
+/* Blocos na ordem do Linktree */
+.bloco{padding:30px 20px 0}
+.bloco h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:40px;line-height:.9;color:var(--nevoa);letter-spacing:.5px}
+.reservas{display:grid;gap:12px;margin-top:14px}
+.bloco .lista{margin-top:4px}
+main{padding-bottom:10px}
+
+/* Rodapé */
+.rodape{padding:34px 20px 120px;text-align:center;color:var(--nevoa);font-size:13px}
+.rodape img.mao{width:44px;margin:0 auto 10px}
+.rodape .ass{letter-spacing:6px;text-transform:uppercase;font-size:12px}
+.rodape address{font-style:normal;margin-top:14px;line-height:1.6}
+.rodape nav{margin-top:16px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.rodape button{font:inherit;color:inherit;background:none;border:0;text-decoration:underline;cursor:pointer}
+.rodape .cnpj{margin-top:12px;font-size:11px;opacity:.8}
+
+/* Aviso de cookies */
+.cookies{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
+.cookies[hidden]{display:none}
+.cookies .caixa{max-width:536px;margin:0 auto;background:var(--branco);color:var(--azul);border-radius:20px;padding:18px;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+.cookies p{font-size:14px;line-height:1.4}
+.cookies p a{font-weight:700}
+.cookies .botoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.cookies button{font:inherit;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:14px;padding:13px 8px;border-radius:10px;cursor:pointer;border:2px solid var(--azul)}
+.cookies .aceitar{background:var(--azul);color:var(--branco)}
+.cookies .recusar{background:var(--branco);color:var(--azul)}
+
+@media (min-width:560px){ .pagina{box-shadow:0 0 0 1px rgba(192,207,216,.08)} }
+@media (prefers-reduced-motion:reduce){ *{transition:none!important} }
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <p class="previa" id="previa">Prévia para aprovação · fontes provisórias · medição desligada</p>
+
+  <header class="abertura">
+    <picture>
+      <source type="image/webp" srcset="assets/foto-abertura-640.webp 640w, assets/foto-abertura-1080.webp 1080w" sizes="(min-width: 560px) 560px, 100vw">
+      <img src="assets/foto-abertura-640.jpg" srcset="assets/foto-abertura-640.jpg 640w, assets/foto-abertura-1080.jpg 1080w" sizes="(min-width: 560px) 560px, 100vw"
+           width="1080" height="885" alt="Pizza de parma e rúcula na mesa da Male, com azeite e duas taças de vinho" fetchpriority="high">
+    </picture>
+  </header>
+
+  <main>
+    <section class="marca">
+      <h1><img src="assets/logo-horizontal-640.webp" width="640" height="231" alt="Maledita Pizzeria Napoletana"></h1>
+      <p>Castanheiras · Itaparica · Vila Velha</p>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-reservas">
+      <h2 id="t-reservas">Reservas</h2>
+      <div class="reservas">
+      <a class="reservar" href="https://reservation-dionisio-crm.web.app/maledita-pizzeria"
+         data-evento="reserva_castanheiras" data-canal="reserva" data-unidade="castanheiras">
+        <span><b>Castanheiras</b><small>Praia da Costa</small></span>
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+      </a>
+      <a class="reservar" href="https://reservation-dionisio-crm.web.app/maledita-pizzeria-itaparica"
+         data-evento="reserva_itaparica" data-canal="reserva" data-unidade="itaparica">
+        <span><b>Itaparica</b><small>Praia de Itaparica</small></span>
+        <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg>
+      </a>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-ifood">
+      <h2 id="t-ifood">Delivery iFood</h2>
+      <ul class="lista">
+          <li><a href="https://www.ifood.com.br/delivery/vila-velha-es/maledita-pizzeria-castanheiras-praia-da-costa/28fb9232-7583-4e60-83ec-774cd7b74adc"
+                 data-evento="ifood_castanheiras" data-canal="ifood" data-unidade="castanheiras">
+            <span class="nome">iFood Castanheiras</span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+          <li><a href="https://www.ifood.com.br/delivery/vila-velha-es/maledita-pizzeria-napoletana-praia-de-itaparica/3d3892c0-c1b8-4e33-9c21-0f499f06a51c"
+                 data-evento="ifood_itaparica" data-canal="ifood" data-unidade="itaparica">
+            <span class="nome">iFood Itaparica</span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-cardapio">
+      <h2 id="t-cardapio">Cardápio presencial</h2>
+      <ul class="lista">
+          <li><a href="https://cardapio.takeat.app/maleditacastanheiras"
+                 data-evento="cardapio_castanheiras" data-canal="cardapio" data-unidade="castanheiras">
+            <span class="nome">Unidade Castanheiras</span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+          <li><a href="https://cardapio.takeat.app/maleditaitaparica"
+                 data-evento="cardapio_itaparica" data-canal="cardapio" data-unidade="itaparica">
+            <span class="nome">Unidade Itaparica</span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-retirar">
+      <h2 id="t-retirar">Peça para retirar</h2>
+      <ul class="lista">
+          <li><a href="https://pedido.takeat.app/maleditacastanheiras"
+                 data-evento="retirada_castanheiras" data-canal="retirada" data-unidade="castanheiras">
+            <span class="nome">Retirada em Castanheiras</span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+          <li><a href="https://pedido.takeat.app/maleditaitaparica"
+                 data-evento="retirada_itaparica" data-canal="retirada" data-unidade="itaparica">
+            <span class="nome">Retirada em Itaparica</span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-contato">
+      <h2 id="t-contato">Fale conosco</h2>
+      <ul class="lista">
+        <li><a id="link-whatsapp" href="https://wa.me/5527993128867" data-evento="whatsapp" data-canal="whatsapp" data-unidade="geral">
+          <span class="nome">Atendimento WhatsApp<small>(27) 99312-8867</small></span><span class="pontos"></span>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-local">
+      <h2 id="t-local">Localização</h2>
+      <ul class="lista">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Maledita%20Pizzeria%20Napoletana%2C%20R.%20Rio%20Branco%2C%2097%2C%20Praia%20da%20Costa%2C%20Vila%20Velha%20-%20ES"
+                 data-evento="mapa_castanheiras" data-canal="mapa" data-unidade="castanheiras">
+            <span class="nome">Maledita Castanheiras<small>R. Rio Branco, 97 · Praia da Costa · Vila Velha/ES</small></span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Maledita%20Pizzeria%20Napoletana%2C%20Av.%20Saturnino%20Rangel%20Mauro%2C%20680%2C%20Praia%20de%20Itaparica%2C%20Vila%20Velha%20-%20ES"
+                 data-evento="mapa_itaparica" data-canal="mapa" data-unidade="itaparica">
+            <span class="nome">Maledita Itaparica<small>Av. Saturnino Rangel Mauro, 680 · Praia de Itaparica · Vila Velha/ES</small></span><span class="pontos"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <img class="mao" src="assets/mao-ok.svg" width="44" height="68" alt="" loading="lazy">
+    <p class="ass">Pizzeria Napoletana</p>
+    <address>
+      Castanheiras: R. Rio Branco, 97, Praia da Costa, Vila Velha/ES<br>
+      Itaparica: Av. Saturnino Rangel Mauro, 680, loja 02, Praia de Itaparica, Vila Velha/ES
+    </address>
+    <nav aria-label="Privacidade">
+      <a href="privacidade.html">Política de privacidade</a>
+      <button type="button" id="abrir-cookies">Preferências de cookies</button>
+    </nav>
+    <p class="cnpj">Maledita Pizzeria Napoletana Ltda · CNPJ 38.209.512/0001-35</p>
+  </footer>
+</div>
+
+<div class="cookies" id="cookies" role="dialog" aria-labelledby="cookies-texto" hidden>
+  <div class="caixa">
+    <p id="cookies-texto">A Male usa cookies do Google e da Meta para saber quais links você usa e melhorar os anúncios. Só ativamos se você aceitar. <a href="privacidade.html">Saiba mais</a></p>
+    <div class="botoes">
+      <button type="button" class="recusar" id="recusar">Recusar</button>
+      <button type="button" class="aceitar" id="aceitar">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+<script src="config.js" charset="utf-8"></script>
+<script src="app.js" charset="utf-8" defer></script>
+</body>
+</html>
