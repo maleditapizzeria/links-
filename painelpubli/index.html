@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel de publicações · Male</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+/* Painel de aprovação da Male: o perfil do Instagram num telefone, ao lado da fila de publicações.
+   Mesmo visual da página de aprovação do feed (azul-maledita, coral para ajuste, verde para aprovado). */
+@font-face{font-family:MaleDisplay;src:url(../assets/display.woff) format("woff");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1d27);--ink:light-dark(#13212b,#e9eef1);--soft:light-dark(#5b6b75,#9fb0bb);--line:light-dark(#e4e8eb,#253845);--card:light-dark(#f5f7f8,#162733);--azul:#184967;--coral:#DC5960;--verde:#0D8C7F;--nevoa:#C0CFD8;--erro:#a8323a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+.top{background:var(--azul);color:#fff;padding:24px max(5vw,16px) 120px}
+.top .lin{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.top h1{font:400 clamp(36px,6vw,54px)/1 MaleDisplay,Impact,sans-serif;letter-spacing:.01em;margin:0 0 10px;color:var(--nevoa)}
+.top p{margin:0;color:#dfe8ee;max-width:70ch}
+.resumo{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.resumo button{all:unset;cursor:pointer;background:rgba(255,255,255,.12);border-radius:99px;padding:6px 14px;font-size:14px}
+.resumo button b{font-size:16px;margin-right:4px}
+.resumo button.alerta{background:var(--coral)}
+.resumo button:focus-visible{outline:2px solid #fff}
+.topbt{display:flex;gap:8px}
+.topbt button{border:1px solid rgba(255,255,255,.35);background:none;color:#fff;border-radius:10px;padding:8px 14px;cursor:pointer;min-height:40px}
+.wrap{max-width:1180px;margin:-96px auto 0;padding:0 max(3vw,16px) 64px;display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}}
+/* telefone */
+.phone{background:#fff;color:#111;border-radius:34px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 24px 60px rgba(8,25,38,.28);overflow:hidden;border:8px solid #0d1418;max-width:400px;width:100%;justify-self:center}
+.igtop{display:flex;align-items:center;gap:12px;padding:14px 16px 10px;font-weight:700;font-size:18px}
+.igtop img{width:44px;height:44px;border-radius:50%;border:1px solid #ddd}
+.igtop small{display:block;font-weight:400;color:#737373;font-size:12px}
+.abas{display:flex;border-top:1px solid #efefef}
+.abas div{flex:1;text-align:center;padding:8px;font-size:12px;color:#8e8e8e}
+.abas div.on{box-shadow:inset 0 -1px #111;color:#111;font-weight:600}
+.grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#fff;min-height:160px}
+.tile{all:unset;position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:#eee;display:block}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.tile:focus-visible{outline:3px solid var(--coral);outline-offset:-3px}
+.tile .ic{position:absolute;top:7px;right:7px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.tile .st{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.92);color:#111}
+.tile .st.aprovado{background:var(--verde);color:#fff}.tile .st.ajuste{background:var(--coral);color:#fff}.tile .st.publicado{background:var(--azul);color:#fff}.tile .st.erro{background:var(--erro);color:#fff}
+.tile .dois{position:absolute;left:6px;top:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--coral);color:#fff}
+.vazio{grid-column:1/-1;padding:40px 16px;text-align:center;color:#8a8a8a;font-size:14px}
+.rodape{font-size:12px;color:#8a8a8a;text-align:center;padding:10px}
+/* lista */
+.painel{background:var(--bg);border-radius:20px;padding:24px clamp(16px,3vw,28px);box-shadow:0 1px 0 var(--line)}
+.painel h2{font-size:22px;line-height:1.15;margin:0 0 4px}
+.painel .sub{color:var(--soft);margin:0 0 16px;font-size:15px}
+.filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.filtros button{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;min-height:36px}
+.filtros button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.dia{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px}
+.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lista li{border-bottom:1px solid var(--line)}
+.lista button{all:unset;cursor:pointer;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;width:100%}
+.lista button:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+.mini{width:52px;height:65px;border-radius:6px;overflow:hidden;background:var(--azul)}
+.mini img,.mini video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.lista .t{font-weight:600;font-size:15px;line-height:1.3}
+.lista .q{font-size:13px;color:var(--soft)}
+.lista .aj{font-size:13px;color:var(--coral);margin-top:2px}
+.chip{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid var(--line);color:var(--soft)}
+.chip.aprovado{background:var(--verde);border-color:var(--verde);color:#fff}
+.chip.ajuste{background:var(--coral);border-color:var(--coral);color:#fff}
+.chip.publicado{background:var(--azul);border-color:var(--azul);color:#fff}
+.chip.erro{background:var(--erro);border-color:var(--erro);color:#fff}
+.chip.processando{border-color:var(--verde);color:var(--verde)}
+.nota{font-size:13px;color:var(--soft);margin-top:14px}
+/* post aberto */
+.modal{position:fixed;inset:0;background:rgba(6,12,16,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.modal.on{display:flex}
+.post{background:#fff;color:#111;border-radius:16px;width:min(480px,100%);max-height:calc(100% - 8px);overflow:auto}
+.ph1{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px}
+.ph1 img{width:32px;height:32px;border-radius:50%}
+.ph1 b{flex:1;line-height:1.25}
+.ph1 small{font-weight:400;color:#737373;font-size:12px}
+.x{all:unset;cursor:pointer;font-size:26px;line-height:1;padding:4px 10px;border-radius:8px}
+.x:focus-visible{outline:2px solid var(--coral)}
+.car{position:relative;background:#000}
+.trilho{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho>*{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.trilho img,.trilho video{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;background:#000}
+.post.vert .trilho img,.post.vert .trilho video{aspect-ratio:9/16;max-height:70vh;object-fit:contain}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.9);cursor:pointer;font-size:18px;display:grid;place-items:center;color:#111}
+.seta.e{left:8px}.seta.d{right:8px}
+.pontos{display:flex;justify-content:center;gap:4px;padding:10px}
+.pontos i{width:6px;height:6px;border-radius:50%;background:#c7c7c7}.pontos i.on{background:#0095f6}
+.cap{padding:0 14px 12px;font-size:14px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
+.caixa{margin:0 14px 12px;padding:12px;background:#f6f7f8;border-radius:10px;font-size:14px;line-height:1.45}
+.caixa.aj{background:#fdeced}.caixa.er{background:#fbe4e6}
+.caixa b{display:block;margin-bottom:4px}
+.caixa a{color:var(--azul);font-weight:600}
+.dec{display:grid;gap:8px;padding:0 14px 16px}
+.dec .l{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dec button,.bt{border:0;border-radius:10px;min-height:44px;font-weight:600;cursor:pointer;padding:0 14px;background:#eef1f3;color:#111}
+.dec .ok{background:var(--verde);color:#fff}.dec .aj{background:var(--coral);color:#fff}
+.dec button:disabled{opacity:.5;cursor:not-allowed}
+.dec textarea,.dec input{border:1px solid #ccc;border-radius:10px;padding:10px;width:100%;font-size:16px;background:#fff;color:#111}
+.dec textarea{min-height:80px;resize:vertical;line-height:1.4}
+.dec label{font-size:13px;font-weight:600;color:#444;margin-top:6px}
+.dec .lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.dec .cancelar{all:unset;cursor:pointer;color:var(--erro);font-size:14px;text-align:center;padding:8px;font-weight:600}
+.msg{font-size:14px;padding:0 14px 10px;color:var(--erro)}
+details{margin:0 14px 16px;font-size:13px;color:#555}
+details summary{cursor:pointer;font-weight:600}
+details ol{padding-left:18px;margin:6px 0 0}
+/* login */
+.entrar{min-height:100vh;display:grid;place-items:center;background:var(--azul);padding:20px}
+.entrar form{background:var(--bg);border-radius:20px;padding:28px;width:min(380px,100%);display:grid;gap:12px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.entrar img{width:72px;height:72px;border-radius:50%;justify-self:center}
+.entrar h1{font:400 34px/1 MaleDisplay,Impact,sans-serif;text-align:center;margin:0;color:var(--azul)}
+.entrar label{font-size:14px;font-weight:600}
+.entrar input{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:16px;width:100%;background:var(--card)}
+.entrar button{border:0;border-radius:10px;min-height:48px;background:var(--azul);color:#fff;font-weight:700;cursor:pointer;margin-top:6px}
+.entrar .msg{padding:0;text-align:center}
+.carregando{opacity:.6;pointer-events:none}
+</style>
+</head>
+<body>
+
+<section class="entrar" id="telaLogin" hidden>
+  <form id="fLogin">
+    <img src="../assets/logo-quadrado-512.png" alt="Logo da Maledita">
+    <h1>Painel de publicações</h1>
+    <label for="email">E-mail</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="senha">Senha</label>
+    <input id="senha" type="password" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+    <p class="msg" id="msgLogin" role="alert"></p>
+  </form>
+</section>
+
+<div id="telaApp" hidden>
+<header class="top">
+  <div class="lin">
+    <div>
+      <h1>Publicações da Male</h1>
+      <p>Toque num post para ver, aprovar, pedir ajuste, mudar o horário ou a legenda. Só sai no Instagram o que estiver <b>aprovado</b>, na hora marcada.</p>
+    </div>
+    <div class="topbt"><button id="bAtualizar" type="button">Atualizar</button><button id="bSair" type="button">Sair</button></div>
+  </div>
+  <div class="resumo" id="resumo"></div>
+</header>
+
+<main class="wrap">
+  <section class="phone" aria-label="Como o perfil vai ficar">
+    <div class="igtop"><img src="../assets/logo-quadrado-512.png" alt=""><div>maleditapizzeria<small>feed programado + publicado pelo painel</small></div></div>
+    <div class="abas"><div class="on">Feed</div></div>
+    <div class="grade" id="grade"></div>
+    <p class="rodape">Mais recente em cima, como no Instagram. Cor da data: verde programado, coral ajuste pedido, azul publicado, branco a aprovar.</p>
+  </section>
+
+  <section class="painel" aria-labelledby="tFila">
+    <h2 id="tFila">Fila de publicações</h2>
+    <p class="sub" id="sub">Horários de Brasília.</p>
+    <div class="filtros" id="filtros"></div>
+    <div id="lista"></div>
+    <p class="nota">Pediu ajuste? O post fica marcado e eu refaço na próxima conversa; ele volta para cá como "A aprovar".</p>
+  </section>
+</main>
+</div>
+
+<div class="modal" id="mPost" role="dialog" aria-modal="true" aria-label="Post"><article class="post" id="post"></article></div>
+
+<script>
+{
+const API = 'https://hehgkrbhtgvbpmhofjzh.supabase.co/functions/v1/painel-publicacao';
+const CHAVE = 'male-painel-token';
+const LOGO = '../assets/logo-quadrado-512.png';
+const FUSO = 'America/Sao_Paulo';
+const ROTULO = {rascunho: 'A aprovar', ajuste: 'Ajuste pedido', aprovado: 'Programado', processando: 'Publicando', publicado: 'Publicado', erro: 'Erro'};
+const TIPO = {imagem: 'Foto', carrossel: 'Carrossel', reels: 'Reels', story_imagem: 'Story (foto)', story_video: 'Story (vídeo)'};
+const FILTROS = [['pendentes', 'A aprovar'], ['programados', 'Programados'], ['todos', 'Tudo'], ['publicados', 'Publicados'], ['erros', 'Com erro']];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const $ = id => document.getElementById(id);
+
+let token = localStorage.getItem(CHAVE) || '';
+let POSTS = [], filtro = 'pendentes', abertoId = null;
+
+const fmt = (iso, o) => new Intl.DateTimeFormat('pt-BR', Object.assign({timeZone: FUSO}, o)).format(new Date(iso));
+const quando = iso => fmt(iso, {weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+const diaTxt = iso => fmt(iso, {weekday: 'long', day: '2-digit', month: 'long'});
+const ddmm = iso => fmt(iso, {day: '2-digit', month: '2-digit'});
+function paraInput(iso) { // valor para <input type=datetime-local> no horário de Brasília
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-CA', {timeZone: FUSO, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date(iso)).map(x => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+}
+const deInput = v => new Date(v + ':00-03:00').toISOString(); // Brasília sem horário de verão
+
+async function api(caminho, opcoes = {}) {
+  const r = await fetch(API + caminho, {
+    method: opcoes.metodo || 'GET',
+    headers: Object.assign({'Content-Type': 'application/json'}, token ? {Authorization: 'Bearer ' + token} : {}),
+    body: opcoes.corpo ? JSON.stringify(opcoes.corpo) : undefined,
+  });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && caminho !== '/login') { sair(false); throw new Error(d.erro || 'Entre de novo.'); }
+  if (!r.ok) throw new Error(d.erro || 'Algo deu errado. Tente de novo.');
+  return d;
+}
+
+function mostra(tela) { $('telaLogin').hidden = tela !== 'login'; $('telaApp').hidden = tela !== 'app'; }
+function sair(avisar = true) {
+  if (avisar && token) api('/sair', {metodo: 'POST'}).catch(() => {});
+  token = ''; localStorage.removeItem(CHAVE); fechaPost(); mostra('login');
+}
+
+$('fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = e.target; f.classList.add('carregando'); $('msgLogin').textContent = '';
+  try {
+    const d = await api('/login', {metodo: 'POST', corpo: {email: $('email').value, senha: $('senha').value}});
+    token = d.token; localStorage.setItem(CHAVE, token); $('senha').value = '';
+    await carrega(); mostra('app');
+  } catch (err) { $('msgLogin').textContent = err.message; }
+  finally { f.classList.remove('carregando'); }
+});
+$('bSair').onclick = () => sair(true);
+$('bAtualizar').onclick = () => carrega().catch(err => alert(err.message));
+
+async function carrega() {
+  const d = await api('/posts');
+  POSTS = d.posts;
+  desenha();
+  if (abertoId) { if (POSTS.some(p => p.id === abertoId)) abrePost(abertoId); else fechaPost(); }
+}
+
+const ehStory = p => p.tipo.startsWith('story');
+const noFeed = p => !ehStory(p) && (p.tipo !== 'reels' || p.compartilhar_no_feed);
+const ehVideo = m => m && m.video;
+function miniatura(p) {
+  const m = p.midias[0];
+  if (p.capa) return `<img src="${esc(p.capa)}" alt="" loading="lazy">`;
+  if (!m || !m.url) return '';
+  return ehVideo(m) ? `<video src="${esc(m.url)}#t=0.5" muted playsinline preload="metadata"></video>` : `<img src="${esc(m.url)}" alt="" loading="lazy">`;
+}
+const ICAR = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3h11a3 3 0 0 1 3 3v11h-2V6a1 1 0 0 0-1-1H7z"/><rect x="3" y="7" width="14" height="14" rx="2"/></svg>';
+const IREEL = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 6v6l5-3z"/></svg>';
+
+function passaFiltro(p) {
+  if (filtro === 'pendentes') return ['rascunho', 'ajuste'].includes(p.status);
+  if (filtro === 'programados') return ['aprovado', 'processando'].includes(p.status);
+  if (filtro === 'publicados') return p.status === 'publicado';
+  if (filtro === 'erros') return p.status === 'erro';
+  return true;
+}
+
+function desenha() {
+  const n = s => POSTS.filter(p => s.includes(p.status)).length;
+  const pend = n(['rascunho', 'ajuste']), err = n(['erro']);
+  $('resumo').innerHTML = [
+    ['pendentes', pend, 'a aprovar', pend > 0],
+    ['programados', n(['aprovado', 'processando']), 'programados', false],
+    ['publicados', n(['publicado']), 'publicados (60 dias)', false],
+    ...(err ? [['erros', err, 'com erro', true]] : []),
+  ].map(([f, num, txt, al]) => `<button data-f="${f}" class="${al ? 'alerta' : ''}"><b>${num}</b>${txt}</button>`).join('');
+
+  // grade: feed em ordem do Instagram (mais recente em cima); marca dois reels seguidos
+  const feed = POSTS.filter(noFeed).sort((a, b) => new Date(a.publicar_em) - new Date(b.publicar_em));
+  const dois = new Set();
+  feed.forEach((p, i) => { if (i && p.tipo === 'reels' && feed[i - 1].tipo === 'reels') dois.add(p.id); });
+  $('grade').innerHTML = feed.length ? feed.slice().reverse().map(p => {
+    const ic = p.tipo === 'reels' ? IREEL : p.tipo === 'carrossel' ? ICAR : '';
+    return `<button class="tile" data-id="${p.id}" aria-label="${esc(quando(p.publicar_em))}: ${esc(p.titulo)}, ${esc(ROTULO[p.status])}">${miniatura(p)}${ic}${dois.has(p.id) ? '<span class="dois">2 reels seguidos</span>' : ''}<span class="st ${p.status}">${ddmm(p.publicar_em)}</span></button>`;
+  }).join('') : '<div class="vazio">Nenhum post de feed na fila ainda.</div>';
+
+  $('filtros').innerHTML = FILTROS.map(([f, t]) => `<button data-f="${f}" class="${f === filtro ? 'on' : ''}" aria-pressed="${f === filtro}">${t}</button>`).join('');
+
+  const vis = POSTS.filter(passaFiltro);
+  if (filtro === 'publicados') vis.reverse();
+  let html = '', diaAtual = '';
+  for (const p of vis) {
+    const d = diaTxt(p.publicar_em);
+    if (d !== diaAtual) { if (diaAtual) html += '</ul>'; html += `<div class="dia">${esc(d)}</div><ul class="lista">`; diaAtual = d; }
+    html += `<li><button data-id="${p.id}"><span class="mini">${miniatura(p)}</span><span><span class="t">${esc(p.titulo)}</span><br><span class="q">${fmt(p.publicar_em, {hour: '2-digit', minute: '2-digit'})} · ${esc(TIPO[p.tipo])}${dois.has(p.id) ? ' · ⚠ 2 reels seguidos' : ''}</span>${p.status === 'ajuste' ? `<br><span class="aj">Ajuste: ${esc(p.ajuste)}</span>` : ''}${p.status === 'erro' ? `<br><span class="aj">${esc(p.erro)}</span>` : ''}</span><span class="chip ${p.status}">${esc(ROTULO[p.status])}</span></button></li>`;
+  }
+  if (diaAtual) html += '</ul>';
+  $('lista').innerHTML = html || '<p class="sub">Nada aqui por enquanto.</p>';
+  $('sub').textContent = `Horários de Brasília · ${POSTS.length} na fila · atualizado às ${fmt(new Date().toISOString(), {hour: '2-digit', minute: '2-digit'})}`;
+}
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('[data-f]');
+  if (f) { filtro = f.dataset.f; desenha(); return; }
+  const t = e.target.closest('[data-id]');
+  if (t && !$('mPost').contains(t)) abrePost(t.dataset.id);
+});
+
+const mPost = $('mPost'), post = $('post');
+function abrePost(id) {
+  const p = POSTS.find(x => x.id === id); if (!p) return;
+  abertoId = id;
+  const st = ehStory(p);
+  post.classList.toggle('vert', st || p.tipo === 'reels');
+  const midias = p.midias.map((m, i) => !m.url ? '<div style="aspect-ratio:4/5;display:grid;place-items:center;color:#fff">Mídia não encontrada</div>'
+    : ehVideo(m) ? `<video src="${esc(m.url)}" ${i === 0 && p.capa ? `poster="${esc(p.capa)}"` : ''} controls playsinline preload="metadata"></video>`
+    : `<img src="${esc(m.url)}" alt="Mídia ${i + 1} de ${p.midias.length}">`).join('');
+  const varios = p.midias.length > 1;
+  const editavel = ['rascunho', 'ajuste', 'aprovado', 'erro'].includes(p.status);
+  const passou = new Date(p.publicar_em) <= new Date();
+  const podeAprovar = ['rascunho', 'ajuste', 'erro'].includes(p.status);
+
+  let caixas = '';
+  if (p.status === 'ajuste') caixas += `<div class="caixa aj"><b>Ajuste pedido</b>${esc(p.ajuste)}</div>`;
+  if (p.status === 'erro') caixas += `<div class="caixa er"><b>Não foi publicado</b>${esc(p.erro)}</div>`;
+  if (p.status === 'aprovado') caixas += `<div class="caixa"><b>Programado</b>Sai sozinho ${esc(quando(p.publicar_em))}. Aprovado por ${esc(p.aprovado_por)}.</div>`;
+  if (p.status === 'processando') caixas += `<div class="caixa"><b>Publicando agora</b>A Meta está processando a mídia. Em alguns minutos aparece como publicado.</div>`;
+  if (p.status === 'publicado') caixas += `<div class="caixa"><b>Publicado</b>${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener">Ver no Instagram</a>` : 'Story publicado (stories não têm link fixo).'}</div>`;
+
+  let dec = '<div class="dec">';
+  if (podeAprovar) {
+    dec += passou ? '<p class="msg" style="padding:0">A hora marcada já passou: escolha um horário novo abaixo antes de aprovar.</p>' : '';
+    dec += `<div class="l"><button class="ok" id="bOk" ${passou ? 'disabled' : ''}>Aprovar</button><button class="aj" id="bAj">Pedir ajuste</button></div>
+      <textarea id="obs" placeholder="O que ajustar neste post?" aria-label="O que ajustar">${p.status === 'ajuste' ? esc(p.ajuste) : ''}</textarea>`;
+  }
+  if (p.status === 'aprovado') {
+    dec += `<div class="l"><button id="bVolta">Voltar para rascunho</button><button class="aj" id="bAj">Pedir ajuste</button></div>
+      <textarea id="obs" placeholder="O que ajustar neste post?" aria-label="O que ajustar"></textarea>`;
+  }
+  if (editavel) {
+    dec += `<label for="hora">Data e hora da publicação</label><div class="lin"><input type="datetime-local" id="hora" value="${paraInput(p.publicar_em)}"><button id="bHora">Salvar horário</button></div>`;
+    if (!st) dec += `<label for="leg">Legenda</label><textarea id="leg" rows="6">${esc(p.legenda)}</textarea><button id="bLeg">Salvar legenda</button>`;
+    dec += '<button class="cancelar" id="bCancela">Cancelar este post</button>';
+  }
+  dec += '</div>';
+
+  post.innerHTML = `<div class="ph1"><img src="${LOGO}" alt=""><b>${esc(p.titulo)}<br><small>${esc(quando(p.publicar_em))} · ${esc(TIPO[p.tipo])} · ${esc(ROTULO[p.status])}</small></b><button class="x" id="fechaP" aria-label="Fechar">×</button></div>
+    <div class="car"><div class="trilho" id="trilho">${midias}</div>${varios ? '<button class="seta e" id="ant" aria-label="Anterior">‹</button><button class="seta d" id="prox" aria-label="Próximo">›</button>' : ''}</div>
+    ${varios ? `<div class="pontos" id="pontos">${p.midias.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('')}</div>` : '<div style="height:10px"></div>'}
+    ${!st && !editavel ? `<p class="cap"><b>maleditapizzeria</b> ${esc(p.legenda)}</p>` : ''}
+    ${caixas}<p class="msg" id="msgPost" role="alert"></p>${dec}
+    <details id="hist"><summary>Histórico</summary><ol id="histLista"><li>Carregando…</li></ol></details>`;
+  mPost.classList.add('on');
+
+  const tr = $('trilho');
+  if (varios) {
+    const ir = d => tr.scrollBy({left: d * tr.clientWidth, behavior: 'smooth'});
+    $('ant').onclick = () => ir(-1); $('prox').onclick = () => ir(1);
+    tr.addEventListener('scroll', () => { const i = Math.round(tr.scrollLeft / tr.clientWidth); post.querySelectorAll('#pontos i').forEach((e, k) => e.classList.toggle('on', k === i)); }, {passive: true});
+  }
+  const faz = async (acao, corpo, botao) => {
+    $('msgPost').textContent = ''; if (botao) botao.disabled = true;
+    try { await api(`/posts/${id}/${acao}`, {metodo: 'POST', corpo: corpo || {}}); await carrega(); }
+    catch (err) { $('msgPost').textContent = err.message; if (botao) botao.disabled = false; }
+  };
+  if ($('bOk')) $('bOk').onclick = e => faz('aprovar', null, e.target);
+  if ($('bAj')) $('bAj').onclick = e => { const o = $('obs'); if (!o.value.trim()) { o.focus(); o.placeholder = 'Escreva o ajuste e toque de novo em Pedir ajuste'; return; } faz('ajuste', {texto: o.value}, e.target); };
+  if ($('bVolta')) $('bVolta').onclick = e => faz('desaprovar', null, e.target);
+  if ($('bHora')) $('bHora').onclick = e => { const v = $('hora').value; if (!v) return; faz('reagendar', {publicar_em: deInput(v)}, e.target); };
+  if ($('bLeg')) $('bLeg').onclick = e => faz('legenda', {texto: $('leg').value}, e.target);
+  if ($('bCancela')) $('bCancela').onclick = e => { if (confirm('Cancelar este post? Ele sai da fila e não será publicado.')) faz('cancelar', null, e.target); };
+  $('fechaP').onclick = fechaPost;
+  $('hist').addEventListener('toggle', async ev => {
+    if (!ev.target.open) return;
+    try {
+      const h = await api(`/posts/${id}/historico`);
+      $('histLista').innerHTML = h.map(x => `<li>${esc(quando(x.em))} · ${esc(x.evento.replace(/_/g, ' '))}${x.detalhe ? ' · ' + esc(x.detalhe) : ''}</li>`).join('') || '<li>Sem registros.</li>';
+    } catch (err) { $('histLista').innerHTML = `<li>${esc(err.message)}</li>`; }
+  });
+}
+function fechaPost() { mPost.classList.remove('on'); post.querySelectorAll('video').forEach(v => v.pause()); abertoId = null; }
+mPost.addEventListener('click', e => { if (e.target === mPost) fechaPost(); });
+document.addEventListener('keydown', e => {
+  if (!mPost.classList.contains('on')) return;
+  if (e.key === 'Escape') fechaPost();
+});
+
+// atualiza sozinho a cada 2 minutos, se nenhum post estiver aberto
+setInterval(() => { if (token && !abertoId && !document.hidden) carrega().catch(() => {}); }, 120000);
+
+if (token) carrega().then(() => mostra('app')).catch(() => mostra('login'));
+else mostra('login');
+}
+</script>
+</body>
+</html>
