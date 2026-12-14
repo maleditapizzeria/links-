@@ -193,7 +193,12 @@ img{display:block;max-width:100%;height:auto}
 main{padding-bottom:10px}
 .horario p{margin-top:10px;font-size:15px;line-height:1.55}
 .horario .frase{font-family:var(--display);font-size:30px;line-height:1;text-transform:uppercase;color:var(--coral);margin-top:12px}
-.horario .hora{font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:17px}
+.horario .dias{list-style:none;margin-top:12px}
+.horario .dias li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(192,207,216,.25);font-size:15px}
+.horario .dias li:last-child{border-bottom:1px solid rgba(192,207,216,.25)}
+.horario .dias b{text-transform:uppercase;letter-spacing:1px;font-size:14px;flex:none}
+.horario .dias span{text-align:right}
+.horario .hora{margin-top:14px !important;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:17px}
 
 /* Rodapé */
 .rodape{padding:34px 20px 120px;text-align:center;color:var(--nevoa);font-size:13px}
@@ -338,7 +343,11 @@ main{padding-bottom:10px}
     <section class="bloco horario" aria-labelledby="t-horario">
       <h2 id="t-horario">Horário de funcionamento</h2>
       <p class="frase">A Maledita nunca fecha.</p>
-      <p>Segunda, a Castanheiras abre e a Itaparica fecha. Terça, a Itaparica abre e a Castanheiras fecha. Sempre tem uma casa aberta.</p>
+      <ul class="dias">
+        <li><b>Segunda</b><span>Apenas Castanheiras aberta</span></li>
+        <li><b>Terça</b><span>Apenas Itaparica aberta</span></li>
+        <li><b>Quarta a domingo</b><span>As duas abertas</span></li>
+      </ul>
       <p class="hora">18h30 às 23h</p>
     </section>
   </main>
