@@ -126,6 +126,11 @@
     wa.href = 'https://wa.me/' + wa.getAttribute('data-wa') + (C.WHATSAPP_TEXTO ? '?text=' + encodeURIComponent(C.WHATSAPP_TEXTO) : '');
   });
 
+  /* ---------- Avisos com prazo: some no dia indicado em data-ate (AAAA-MM-DD) ---------- */
+  document.querySelectorAll('[data-ate]').forEach(function (el) {
+    if (new Date() >= new Date(el.getAttribute('data-ate') + 'T00:00:00')) el.hidden = true;
+  });
+
   /* ---------- Origem da visita: UTMs de entrada (bio, stories, anúncio) ---------- */
   var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   function lerOrigem() {
