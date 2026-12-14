@@ -149,7 +149,7 @@ img{display:block;max-width:100%;height:auto}
 
 /* Botões (cara de botão, como no Linktree): caixa clara com borda, sombra embaixo e seta */
 .lista{list-style:none;margin-top:12px;display:grid;gap:10px}
-.lista a{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--branco);
+.lista a,.lista .cartao{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--branco);
   background:rgba(192,207,216,.12);border:2px solid rgba(192,207,216,.55);border-radius:16px;padding:12px 14px 12px 18px;min-height:60px;
   box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
 .lista a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
@@ -160,6 +160,10 @@ img{display:block;max-width:100%;height:auto}
 /* Fale conosco: ícone no lugar das palavras WhatsApp/Telefone */
 .lista .ico{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--nevoa)}
 .lista .acoes{display:flex;gap:10px;flex:none}
+.lista .cartao .acoes a{all:unset;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border-radius:50%}
+.lista .cartao .acoes a:active{transform:translateY(2px)}
+.lista .cartao .acoes a.bt-wa{background:var(--verde);color:var(--branco)}
+.lista .cartao .acoes a.bt-tel{background:var(--coral);color:var(--branco)}
 .lista .bt-wa{background:var(--verde);color:var(--branco)}
 .lista .bt-tel{background:var(--coral);color:var(--branco)}
 
@@ -303,10 +307,14 @@ main{padding-bottom:10px}
                  data-evento="telefone_castanheiras" data-canal="telefone" data-unidade="castanheiras">
             <span class="nome">Castanheiras<small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>(27) 3141-7249</small></span>
             <span class="acoes"><span class="seta bt-tel" style="width:46px;height:46px"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span></a></li>
-          <li><a href="https://wa.me/552735346465" data-wa="552735346465" aria-label="WhatsApp da Itaparica, (27) 3534-6465 (telefone e WhatsApp)"
-                 data-evento="whatsapp_itaparica" data-canal="whatsapp" data-unidade="itaparica">
+          <li><div class="cartao">
             <span class="nome">Itaparica<small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>(27) 3534-6465</small></span>
-            <span class="acoes"><span class="seta bt-wa" style="width:46px;height:46px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg></span></span></a></li>
+            <span class="acoes">
+              <a class="bt-wa" href="https://wa.me/552735346465" data-wa="552735346465" aria-label="WhatsApp da Itaparica, (27) 3534-6465"
+                 data-evento="whatsapp_itaparica" data-canal="whatsapp" data-unidade="itaparica"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg></a>
+              <a class="bt-tel" href="tel:+552735346465" aria-label="Ligar para a Itaparica, (27) 3534-6465"
+                 data-evento="telefone_itaparica" data-canal="telefone" data-unidade="itaparica"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+            </span></div></li>
       </ul>
     </section>
 
