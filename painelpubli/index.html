@@ -37,8 +37,10 @@ button,input,textarea{font:inherit;color:inherit}
 .igtop img{width:44px;height:44px;border-radius:50%;border:1px solid #ddd}
 .igtop small{display:block;font-weight:400;color:#737373;font-size:12px}
 .abas{display:flex;border-top:1px solid #efefef}
-.abas div{flex:1;text-align:center;padding:8px;font-size:12px;color:#8e8e8e}
-.abas div.on{box-shadow:inset 0 -1px #111;color:#111;font-weight:600}
+.abas button{all:unset;flex:1;text-align:center;padding:9px;font-size:13px;color:#8e8e8e;cursor:pointer}
+.abas button.on{box-shadow:inset 0 -1px #111;color:#111;font-weight:600}
+.abas button:focus-visible{outline:2px solid var(--coral);outline-offset:-2px}
+.abas b{font-weight:700;margin-left:4px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#fff;min-height:160px}
 .tile{all:unset;position:relative;aspect-ratio:3/4;overflow:hidden;cursor:pointer;background:#eee;display:block}
 .tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -46,6 +48,10 @@ button,input,textarea{font:inherit;color:inherit}
 .tile .ic{position:absolute;top:7px;right:7px;width:18px;height:18px;color:#fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .tile .st{position:absolute;left:6px;bottom:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.92);color:#111}
 .tile .st.aprovado{background:var(--verde);color:#fff}.tile .st.ajuste{background:var(--coral);color:#fff}.tile .st.publicado{background:var(--azul);color:#fff}.tile .st.erro{background:var(--erro);color:#fff}
+.grade.sts .tile{aspect-ratio:9/16}
+.tile .hr{position:absolute;right:6px;top:6px;font-size:11px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff}
+.tile .rp{position:absolute;left:6px;top:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:#fff;color:var(--azul)}
+.tile.previsto{opacity:.72;outline:2px dashed var(--verde);outline-offset:-2px}
 .tile .dois{position:absolute;left:6px;top:6px;font-size:10px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--coral);color:#fff}
 .vazio{grid-column:1/-1;padding:40px 16px;text-align:center;color:#8a8a8a;font-size:14px}
 .rodape{font-size:12px;color:#8a8a8a;text-align:center;padding:10px}
@@ -56,6 +62,9 @@ button,input,textarea{font:inherit;color:inherit}
 .filtros{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .filtros button{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 14px;cursor:pointer;font-size:14px;min-height:36px}
 .filtros button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+.filtros.tipos button{font-size:13px;min-height:32px;padding:4px 12px}
+.filtros.tipos button.on{background:var(--nevoa);border-color:var(--nevoa);color:#13212b}
+.tag{font-size:11px;font-weight:700;color:var(--azul);background:light-dark(#e3ecf2,#203746);border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
 .dia{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 4px}
 .lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .lista li{border-bottom:1px solid var(--line)}
@@ -109,6 +118,15 @@ button,input,textarea{font:inherit;color:inherit}
 .dec .lin{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
 .dec .cancelar{all:unset;cursor:pointer;color:var(--erro);font-size:14px;text-align:center;padding:8px;font-weight:600}
 .msg{font-size:14px;padding:0 14px 10px;color:var(--erro)}
+.repost{margin:4px 0 0;padding:12px;border:1px solid #e3e6e8;border-radius:12px;display:grid;gap:10px;background:#fafbfb}
+.repost h3{margin:0;font-size:15px}
+.repost p{margin:0;font-size:13px;color:#555;line-height:1.4}
+.repost .lig{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;color:#111;margin:0}
+.repost .lig input{width:22px;height:22px;accent-color:var(--verde)}
+.repost select{border:1px solid #ccc;border-radius:10px;padding:10px;font-size:15px;background:#fff;color:#111;width:100%}
+.repost .prev{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center}
+.repost .prev img,.repost .prev video,.repost .prev canvas{width:110px;aspect-ratio:9/16;object-fit:cover;border-radius:8px;background:#ddd;display:block}
+.repost .ok{background:var(--verde);color:#fff}
 details{margin:0 14px 16px;font-size:13px;color:#555}
 details summary{cursor:pointer;font-weight:600}
 details ol{padding-left:18px;margin:6px 0 0}
@@ -153,18 +171,19 @@ details ol{padding-left:18px;margin:6px 0 0}
 
 <main class="wrap">
   <section class="phone" aria-label="Como o perfil vai ficar">
-    <div class="igtop"><img src="../assets/logo-quadrado-512.png" alt=""><div>maleditapizzeria<small>feed programado + publicado pelo painel</small></div></div>
-    <div class="abas"><div class="on">Feed</div></div>
+    <div class="igtop"><img src="../assets/logo-quadrado-512.png" alt=""><div>maleditapizzeria<small>feed e stories programados pelo painel</small></div></div>
+    <div class="abas" role="tablist"><button type="button" role="tab" data-aba="feed" id="abaFeed">Feed</button><button type="button" role="tab" data-aba="stories" id="abaSt">Stories</button></div>
     <div class="grade" id="grade"></div>
-    <p class="rodape">Mais recente em cima, como no Instagram. Cor da data: verde programado, coral ajuste pedido, azul publicado, branco a aprovar.</p>
+    <p class="rodape" id="rodape"></p>
   </section>
 
   <section class="painel" aria-labelledby="tFila">
     <h2 id="tFila">Fila de publicações</h2>
     <p class="sub" id="sub">Horários de Brasília.</p>
     <div class="filtros" id="filtros"></div>
+    <div class="filtros tipos" id="tipos" aria-label="Tipo"></div>
     <div id="lista"></div>
-    <p class="nota">Pediu ajuste? O post fica marcado e eu refaço na próxima conversa; ele volta para cá como "A aprovar".</p>
+    <p class="nota">Pediu ajuste? O post fica marcado e eu refaço na próxima conversa; ele volta para cá como "A aprovar". Repost no story: ligue dentro do post do feed; ele sai sozinho depois do post, já incluído na sua aprovação.</p>
   </section>
 </main>
 </div>
@@ -180,11 +199,14 @@ const FUSO = 'America/Sao_Paulo';
 const ROTULO = {rascunho: 'A aprovar', ajuste: 'Ajuste pedido', aprovado: 'Programado', processando: 'Publicando', publicado: 'Publicado', erro: 'Erro'};
 const TIPO = {imagem: 'Foto', carrossel: 'Carrossel', reels: 'Reels', story_imagem: 'Story (foto)', story_video: 'Story (vídeo)'};
 const FILTROS = [['pendentes', 'A aprovar'], ['programados', 'Programados'], ['todos', 'Tudo'], ['publicados', 'Publicados'], ['erros', 'Com erro']];
+const TIPOS = [['todos', 'Feed e stories'], ['feed', 'Só feed e reels'], ['stories', 'Só stories'], ['reposts', 'Reposts']];
+const ATRASOS = [[0, 'Junto com o post (até 5 min depois)'], [30, '30 min depois'], [60, '1 hora depois'], [120, '2 horas depois'], [180, '3 horas depois'], [360, '6 horas depois']];
+const ORIGEM = {repost_feed: 'Repost do feed', mencao: 'Repost de menção'};
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const $ = id => document.getElementById(id);
 
 let token = localStorage.getItem(CHAVE) || '';
-let POSTS = [], filtro = 'pendentes', abertoId = null;
+let POSTS = [], filtro = 'pendentes', tipo = 'todos', aba = 'feed', abertoId = null;
 
 const fmt = (iso, o) => new Intl.DateTimeFormat('pt-BR', Object.assign({timeZone: FUSO}, o)).format(new Date(iso));
 const quando = iso => fmt(iso, {weekday: 'short', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
@@ -237,6 +259,8 @@ async function carrega() {
 const ehStory = p => p.tipo.startsWith('story');
 const noFeed = p => !ehStory(p) && (p.tipo !== 'reels' || p.compartilhar_no_feed);
 const ehVideo = m => m && m.video;
+const temRepost = p => POSTS.find(s => s.post_origem === p.id && s.origem === 'repost_feed');
+const somaMin = (iso, min) => new Date(new Date(iso).getTime() + min * 60000).toISOString();
 function miniatura(p) {
   const m = p.midias[0];
   if (p.capa) return `<img src="${esc(p.capa)}" alt="" loading="lazy">`;
@@ -247,6 +271,9 @@ const ICAR = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidde
 const IREEL = '<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm6 6v6l5-3z"/></svg>';
 
 function passaFiltro(p) {
+  if (tipo === 'feed' && ehStory(p)) return false;
+  if (tipo === 'stories' && !ehStory(p)) return false;
+  if (tipo === 'reposts' && !(p.origem !== 'calendario' || p.repost_story)) return false;
   if (filtro === 'pendentes') return ['rascunho', 'ajuste'].includes(p.status);
   if (filtro === 'programados') return ['aprovado', 'processando'].includes(p.status);
   if (filtro === 'publicados') return p.status === 'publicado';
@@ -268,12 +295,32 @@ function desenha() {
   const feed = POSTS.filter(noFeed).sort((a, b) => new Date(a.publicar_em) - new Date(b.publicar_em));
   const dois = new Set();
   feed.forEach((p, i) => { if (i && p.tipo === 'reels' && feed[i - 1].tipo === 'reels') dois.add(p.id); });
-  $('grade').innerHTML = feed.length ? feed.slice().reverse().map(p => {
-    const ic = p.tipo === 'reels' ? IREEL : p.tipo === 'carrossel' ? ICAR : '';
-    return `<button class="tile" data-id="${p.id}" aria-label="${esc(quando(p.publicar_em))}: ${esc(p.titulo)}, ${esc(ROTULO[p.status])}">${miniatura(p)}${ic}${dois.has(p.id) ? '<span class="dois">2 reels seguidos</span>' : ''}<span class="st ${p.status}">${ddmm(p.publicar_em)}</span></button>`;
-  }).join('') : '<div class="vazio">Nenhum post de feed na fila ainda.</div>';
+  // stories: os da fila e os reposts que ainda vão nascer (post do feed com repost ligado, ainda não publicado)
+  const stories = POSTS.filter(ehStory).map(p => ({p, em: p.publicar_em, previsto: false}));
+  POSTS.filter(p => p.repost_story && !ehStory(p) && p.status !== 'publicado' && !temRepost(p))
+    .forEach(p => stories.push({p, em: somaMin(p.publicar_em, p.repost_atraso_min), previsto: true}));
+  stories.sort((a, b) => new Date(a.em) - new Date(b.em));
+  const emBreve = stories.filter(s => s.previsto || s.p.status !== 'publicado' || new Date(s.em) > Date.now() - 2 * 864e5);
+  $('abaFeed').innerHTML = `Feed<b>${feed.length}</b>`; $('abaSt').innerHTML = `Stories<b>${emBreve.length}</b>`;
+  for (const [el, a] of [[$('abaFeed'), 'feed'], [$('abaSt'), 'stories']]) { el.classList.toggle('on', aba === a); el.setAttribute('aria-selected', aba === a); }
+  $('grade').classList.toggle('sts', aba === 'stories');
+  if (aba === 'feed') {
+    $('grade').innerHTML = feed.length ? feed.slice().reverse().map(p => {
+      const ic = p.tipo === 'reels' ? IREEL : p.tipo === 'carrossel' ? ICAR : '';
+      return `<button class="tile" data-id="${p.id}" aria-label="${esc(quando(p.publicar_em))}: ${esc(p.titulo)}, ${esc(ROTULO[p.status])}">${miniatura(p)}${ic}${dois.has(p.id) ? '<span class="dois">2 reels seguidos</span>' : ''}<span class="st ${p.status}">${ddmm(p.publicar_em)}</span></button>`;
+    }).join('') : '<div class="vazio">Nenhum post de feed na fila ainda.</div>';
+    $('rodape').textContent = 'Mais recente em cima, como no Instagram. Cor da data: verde programado, coral ajuste pedido, azul publicado, branco a aprovar.';
+  } else {
+    $('grade').innerHTML = emBreve.length ? emBreve.map(({p, em, previsto}) => {
+      const img = previsto ? (p.repost_midia && p.repost_midia.url ? (p.repost_midia.video ? `<video src="${esc(p.repost_midia.url)}#t=0.5" muted playsinline preload="metadata"></video>` : `<img src="${esc(p.repost_midia.url)}" alt="" loading="lazy">`) : miniatura(p)) : miniatura(p);
+      const rp = previsto || p.origem === 'repost_feed' ? '<span class="rp">repost</span>' : p.origem === 'mencao' ? '<span class="rp">menção</span>' : '';
+      return `<button class="tile${previsto ? ' previsto' : ''}" data-id="${p.id}" aria-label="Story ${esc(quando(em))}: ${esc(p.titulo)}${previsto ? ', repost previsto' : ', ' + esc(ROTULO[p.status])}">${img}${rp}<span class="hr">${fmt(em, {hour: '2-digit', minute: '2-digit'})}</span><span class="st ${previsto ? 'aprovado' : p.status}">${ddmm(em)}</span></button>`;
+    }).join('') : '<div class="vazio">Nenhum story na fila. Para repostar um post do feed, abra o post e ligue "Repostar no story".</div>';
+    $('rodape').textContent = 'Em ordem de saída. Tracejado: repost que nasce sozinho quando o post do feed for publicado.';
+  }
 
   $('filtros').innerHTML = FILTROS.map(([f, t]) => `<button data-f="${f}" class="${f === filtro ? 'on' : ''}" aria-pressed="${f === filtro}">${t}</button>`).join('');
+  $('tipos').innerHTML = TIPOS.map(([f, t]) => `<button data-t="${f}" class="${f === tipo ? 'on' : ''}" aria-pressed="${f === tipo}">${t}</button>`).join('');
 
   const vis = POSTS.filter(passaFiltro);
   if (filtro === 'publicados') vis.reverse();
@@ -281,7 +328,7 @@ function desenha() {
   for (const p of vis) {
     const d = diaTxt(p.publicar_em);
     if (d !== diaAtual) { if (diaAtual) html += '</ul>'; html += `<div class="dia">${esc(d)}</div><ul class="lista">`; diaAtual = d; }
-    html += `<li><button data-id="${p.id}"><span class="mini">${miniatura(p)}</span><span><span class="t">${esc(p.titulo)}</span><br><span class="q">${fmt(p.publicar_em, {hour: '2-digit', minute: '2-digit'})} · ${esc(TIPO[p.tipo])}${dois.has(p.id) ? ' · ⚠ 2 reels seguidos' : ''}</span>${p.status === 'ajuste' ? `<br><span class="aj">Ajuste: ${esc(p.ajuste)}</span>` : ''}${p.status === 'erro' ? `<br><span class="aj">${esc(p.erro)}</span>` : ''}</span><span class="chip ${p.status}">${esc(ROTULO[p.status])}</span></button></li>`;
+    html += `<li><button data-id="${p.id}"><span class="mini">${miniatura(p)}</span><span><span class="t">${esc(p.titulo)}</span><br><span class="q">${fmt(p.publicar_em, {hour: '2-digit', minute: '2-digit'})} · ${esc(TIPO[p.tipo])}${ORIGEM[p.origem] ? `<span class="tag">${ORIGEM[p.origem]}</span>` : ''}${p.repost_story && !ehStory(p) ? '<span class="tag">+ story</span>' : ''}${dois.has(p.id) ? ' · ⚠ 2 reels seguidos' : ''}</span>${p.status === 'ajuste' ? `<br><span class="aj">Ajuste: ${esc(p.ajuste)}</span>` : ''}${p.status === 'erro' ? `<br><span class="aj">${esc(p.erro)}</span>` : ''}</span><span class="chip ${p.status}">${esc(ROTULO[p.status])}</span></button></li>`;
   }
   if (diaAtual) html += '</ul>';
   $('lista').innerHTML = html || '<p class="sub">Nada aqui por enquanto.</p>';
@@ -291,7 +338,12 @@ function desenha() {
 document.addEventListener('click', e => {
   const f = e.target.closest('[data-f]');
   if (f) { filtro = f.dataset.f; desenha(); return; }
+  const tp = e.target.closest('[data-t]');
+  if (tp) { tipo = tp.dataset.t; desenha(); return; }
+  const ab = e.target.closest('[data-aba]');
+  if (ab) { aba = ab.dataset.aba; desenha(); return; }
   const t = e.target.closest('[data-id]');
+  if (t && t.classList.contains('vaiRepost')) { e.preventDefault(); abrePost(t.dataset.id); return; }
   if (t && !$('mPost').contains(t)) abrePost(t.dataset.id);
 });
 
@@ -314,6 +366,8 @@ function abrePost(id) {
   if (p.status === 'erro') caixas += `<div class="caixa er"><b>Não foi publicado</b>${esc(p.erro)}</div>`;
   if (p.status === 'aprovado') caixas += `<div class="caixa"><b>Programado</b>Sai sozinho ${esc(quando(p.publicar_em))}. Aprovado por ${esc(p.aprovado_por)}.</div>`;
   if (p.status === 'processando') caixas += `<div class="caixa"><b>Publicando agora</b>A Meta está processando a mídia. Em alguns minutos aparece como publicado.</div>`;
+  if (p.origem === 'repost_feed') { const o = POSTS.find(x => x.id === p.post_origem); caixas += `<div class="caixa"><b>Repost no story</b>Do post do feed${o ? ` "${esc(o.titulo)}"` : ''}. A arte é a foto do post com o nome da Male; o Instagram não deixa colocar a figurinha de link pela API.</div>`; }
+  if (p.origem === 'mencao') caixas += `<div class="caixa"><b>Repost de menção</b>${p.credito ? 'Story de @' + esc(p.credito) + ' que marcou a Male.' : 'Story de cliente que marcou a Male.'}</div>`;
   if (p.status === 'publicado') caixas += `<div class="caixa"><b>Publicado</b>${p.permalink ? `<a href="${esc(p.permalink)}" target="_blank" rel="noopener">Ver no Instagram</a>` : 'Story publicado (stories não têm link fixo).'}</div>`;
 
   let dec = '<div class="dec">';
@@ -329,8 +383,10 @@ function abrePost(id) {
   if (editavel) {
     dec += `<label for="hora">Data e hora da publicação</label><div class="lin"><input type="datetime-local" id="hora" value="${paraInput(p.publicar_em)}"><button id="bHora">Salvar horário</button></div>`;
     if (!st) dec += `<label for="leg">Legenda</label><textarea id="leg" rows="6">${esc(p.legenda)}</textarea><button id="bLeg">Salvar legenda</button>`;
-    dec += '<button class="cancelar" id="bCancela">Cancelar este post</button>';
   }
+  const doFeed = ['imagem', 'carrossel', 'reels'].includes(p.tipo);
+  if (doFeed && (editavel || p.status === 'publicado')) dec += blocoRepost(p, editavel);
+  if (editavel) dec += '<button class="cancelar" id="bCancela">Cancelar este post</button>';
   dec += '</div>';
 
   post.innerHTML = `<div class="ph1"><img src="${LOGO}" alt=""><b>${esc(p.titulo)}<br><small>${esc(quando(p.publicar_em))} · ${esc(TIPO[p.tipo])} · ${esc(ROTULO[p.status])}</small></b><button class="x" id="fechaP" aria-label="Fechar">×</button></div>
@@ -357,6 +413,7 @@ function abrePost(id) {
   if ($('bVolta')) $('bVolta').onclick = e => faz('desaprovar', null, e.target);
   if ($('bHora')) $('bHora').onclick = e => { const v = $('hora').value; if (!v) return; faz('reagendar', {publicar_em: deInput(v)}, e.target); };
   if ($('bLeg')) $('bLeg').onclick = e => faz('legenda', {texto: $('leg').value}, e.target);
+  if ($('rpOn')) ligaRepost(p);
   if ($('bCancela')) $('bCancela').onclick = e => { if (confirm('Cancelar este post? Ele sai da fila e não será publicado.')) faz('cancelar', null, e.target); };
   $('fechaP').onclick = fechaPost;
   $('hist').addEventListener('toggle', async ev => {
@@ -367,6 +424,98 @@ function abrePost(id) {
     } catch (err) { $('histLista').innerHTML = `<li>${esc(err.message)}</li>`; }
   });
 }
+function blocoRepost(p, editavel) {
+  const ja = temRepost(p);
+  if (ja) return `<div class="repost"><h3>Repost no story</h3><p>${ja.status === 'publicado' ? 'Já saiu no story' : 'Na fila do story'}: ${esc(quando(ja.publicar_em))} · ${esc(ROTULO[ja.status])}. <a href="#" data-id="${ja.id}" class="vaiRepost">Abrir o story</a></p></div>`;
+  const ops = ATRASOS.map(([m, t]) => `<option value="${m}" ${m === (p.repost_atraso_min ?? 60) ? 'selected' : ''}>${t}</option>`).join('');
+  const prev = p.repost_midia && p.repost_midia.url ? (p.repost_midia.video ? `<video src="${esc(p.repost_midia.url)}#t=0.5" muted playsinline preload="metadata"></video>` : `<img src="${esc(p.repost_midia.url)}" alt="Arte do story">`) : '<canvas width="1080" height="1920" aria-label="Prévia da arte do story"></canvas>';
+  if (!editavel) return `<div class="repost"><h3>Repostar no story</h3><p>O post já saiu. Posso colocar ele no story agora, com a foto e o nome da Male.</p>
+    <label for="rpAtraso" style="margin:0">Quando</label><select id="rpAtraso"><option value="0">Agora (em até 5 min)</option>${ATRASOS.slice(1).map(([m, t]) => `<option value="${m}">${t.replace(' depois', ' a partir de agora')}</option>`).join('')}</select>
+    <div class="prev" id="rpPrev"><canvas width="1080" height="1920" aria-label="Prévia da arte do story"></canvas><p id="rpInfo">Prévia da arte.</p></div>
+    <input type="checkbox" id="rpOn" checked hidden><button class="ok" id="bRp">Aprovar e repostar no story</button></div>`;
+  return `<div class="repost"><h3>Repostar no story</h3>
+    <label class="lig"><input type="checkbox" id="rpOn" ${p.repost_story ? 'checked' : ''}> Repostar no story depois que o post sair</label>
+    <div id="rpOpc" ${p.repost_story ? '' : 'hidden'}>
+      <label for="rpAtraso" style="margin:0 0 4px;display:block">Quando</label><select id="rpAtraso">${ops}</select>
+      <div class="prev" id="rpPrev" style="margin-top:10px">${prev}<p id="rpInfo">${p.tipo === 'reels' ? 'O story usa o próprio vídeo do reels (até 60 segundos).' : 'Arte: a foto do post com o nome da Male, sobre a própria foto desfocada.'}</p></div>
+    </div>
+    <button id="bRp">Salvar repost</button>
+    <p>Fica incluído na aprovação deste post: quando ele for publicado, o story sai sozinho no horário escolhido.</p></div>`;
+}
+
+// baixa de novo, sem cache, para o navegador liberar o uso da imagem na arte
+async function carregaImg(url) {
+  let obj;
+  try { const r = await fetch(url, {cache: 'no-store'}); if (!r.ok) throw 0; obj = URL.createObjectURL(await r.blob()); }
+  catch { throw new Error('Não consegui abrir a imagem do post. Atualize a página e tente de novo.'); }
+  return new Promise((ok, falha) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => falha(new Error('Imagem do post inválida.')); i.src = obj; });
+}
+function duracaoVideo(url) {
+  return new Promise(ok => { const v = document.createElement('video'); v.preload = 'metadata'; v.onloadedmetadata = () => ok(v.duration); v.onerror = () => ok(NaN); v.src = url; });
+}
+// Arte do story (1080x1920): a foto desfocada ao fundo e, no meio, o "cartão" do post com o nome da Male.
+async function arteStory(p, canvas) {
+  const m = p.midias.find(x => x.url && !x.video);
+  if (!m) throw new Error('Este post não tem foto para montar o story.');
+  await document.fonts.load('60px MaleDisplay').catch(() => {});
+  const [img, logo] = await Promise.all([carregaImg(m.url), carregaImg(LOGO)]);
+  const W = 1080, H = 1920, x = canvas.getContext('2d');
+  canvas.width = W; canvas.height = H;
+  // fundo: a foto reduzida e ampliada de novo (desfoque que funciona em qualquer navegador), escurecida
+  const pq = document.createElement('canvas'); pq.width = 36; pq.height = 64;
+  const px = pq.getContext('2d'), k = Math.max(36 / img.width, 64 / img.height);
+  px.drawImage(img, (36 - img.width * k) / 2, (64 - img.height * k) / 2, img.width * k, img.height * k);
+  x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+  x.drawImage(pq, 0, 0, W, H);
+  x.fillStyle = 'rgba(8,20,30,.45)'; x.fillRect(0, 0, W, H);
+  // cartão: cabeçalho branco com logo e nome + a foto na proporção do post (até 4:5)
+  const cw = 880, fh = Math.round(Math.min(cw * 1.25, Math.max(cw * 0.8, cw * img.height / img.width))), hh = 110, ch = hh + fh;
+  const cx = (W - cw) / 2, cy = Math.round((H - ch) / 2) + 30;
+  x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 50; x.shadowOffsetY = 18;
+  x.beginPath(); x.roundRect(cx, cy, cw, ch, 28); x.fillStyle = '#fff'; x.fill(); x.restore();
+  x.save(); x.beginPath(); x.roundRect(cx, cy, cw, ch, 28); x.clip();
+  const s = Math.max(cw / img.width, fh / img.height);
+  x.drawImage(img, cx + (cw - img.width * s) / 2, cy + hh + (fh - img.height * s) / 2, img.width * s, img.height * s);
+  x.restore();
+  x.save(); x.beginPath(); x.arc(cx + 58, cy + hh / 2, 34, 0, Math.PI * 2); x.clip(); x.drawImage(logo, cx + 24, cy + hh / 2 - 34, 68, 68); x.restore();
+  x.fillStyle = '#111'; x.font = '600 36px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; x.textBaseline = 'middle';
+  x.fillText('maleditapizzeria', cx + 112, cy + hh / 2);
+  // chamada curta acima do cartão
+  x.fillStyle = '#C0CFD8'; x.font = '64px MaleDisplay, Impact, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillText('NOVO NO FEED', W / 2, cy - 44);
+  return canvas;
+}
+
+function ligaRepost(p) {
+  const on = $('rpOn'), opc = $('rpOpc'), info = $('rpInfo');
+  let pronta = false;
+  const prepara = async () => {
+    if (p.tipo === 'reels') {
+      const m = p.midias[0], d = m && m.url ? await duracaoVideo(m.url) : NaN;
+      if (d > 60) { info.textContent = `O reels tem ${Math.round(d)} s e o story aceita até 60 s. Para repostar, preciso de uma versão curta.`; $('bRp').disabled = on.checked; return; }
+      $('bRp').disabled = false; return;
+    }
+    const cv = $('rpPrev').querySelector('canvas');
+    if (!cv) { pronta = true; return; } // já existe arte salva
+    try { await arteStory(p, cv); pronta = true; info.textContent = p.status === 'publicado' ? 'Prévia da arte.' : 'Arte: a foto do post com o nome da Male, sobre a própria foto desfocada.'; }
+    catch (err) { info.textContent = err.message; $('bRp').disabled = true; }
+  };
+  if (on.checked) prepara();
+  on.onchange = () => { if (opc) opc.hidden = !on.checked; if (on.checked) prepara(); else $('bRp').disabled = false; };
+  $('bRp').onclick = async e => {
+    const corpo = {ligado: on.checked, atraso_min: Number($('rpAtraso') ? $('rpAtraso').value : 60)};
+    if (on.checked && p.tipo !== 'reels') {
+      let cv = $('rpPrev').querySelector('canvas');
+      if (!cv) { cv = document.createElement('canvas'); await arteStory(p, cv).catch(err => { $('msgPost').textContent = err.message; }); }
+      else if (!pronta) await prepara();
+      try { corpo.arte = cv.toDataURL('image/jpeg', 0.9); } catch { $('msgPost').textContent = 'Não consegui montar a arte. Atualize a página e tente de novo.'; return; }
+    }
+    const b = e.target; b.disabled = true; $('msgPost').textContent = '';
+    try { await api(`/posts/${p.id}/repost`, {metodo: 'POST', corpo}); await carrega(); }
+    catch (err) { $('msgPost').textContent = err.message; b.disabled = false; }
+  };
+}
+
 function fechaPost() { mPost.classList.remove('on'); post.querySelectorAll('video').forEach(v => v.pause()); abertoId = null; }
 mPost.addEventListener('click', e => { if (e.target === mPost) fechaPost(); });
 document.addEventListener('keydown', e => {
