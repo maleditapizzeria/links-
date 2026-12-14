@@ -147,15 +147,23 @@ img{display:block;max-width:100%;height:auto}
 .reservar svg{flex:none;color:var(--coral)}
 .reservar:active{transform:translateY(1px)}
 
-/* Lista no padrão do cardápio: nome, pontilhado, seta */
-.lista{list-style:none;margin-top:10px}
-.lista a{display:flex;align-items:flex-end;gap:10px;text-decoration:none;padding:16px 2px;min-height:56px}
-.lista li+li a{border-top:1px solid rgba(192,207,216,.18)}
+/* Botões (cara de botão, como no Linktree): caixa clara com borda, sombra embaixo e seta */
+.lista{list-style:none;margin-top:12px;display:grid;gap:10px}
+.lista a,.lista .cartao{display:flex;align-items:center;justify-content:space-between;gap:12px;text-decoration:none;color:var(--branco);
+  background:rgba(192,207,216,.12);border:2px solid rgba(192,207,216,.55);border-radius:16px;padding:12px 14px 12px 18px;min-height:60px;
+  box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
+.lista a:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
 .lista .nome{font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:16px;line-height:1.2}
 .lista .nome small{display:block;text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;color:var(--nevoa);margin-top:3px}
-.lista .pontos{flex:1;border-bottom:3px dotted var(--verde);margin-bottom:6px;min-width:20px}
-.lista svg{flex:none;color:var(--coral);margin-bottom:2px}
-.lista a:active .nome{color:var(--nevoa)}
+.lista .pontos{display:none}
+.lista .seta{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--coral);color:var(--branco)}
+/* Fale conosco: ícone no lugar das palavras WhatsApp/Telefone */
+.lista .ico{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin-right:6px;color:var(--nevoa)}
+.lista .acoes{display:flex;gap:10px;flex:none}
+.lista .cartao .acoes a{all:unset;cursor:pointer;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.28)}
+.lista .cartao .acoes a:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.lista .bt-wa,.lista .cartao .acoes a.bt-wa{background:var(--verde);color:var(--branco)}
+.lista .bt-tel,.lista .cartao .acoes a.bt-tel{background:var(--coral);color:var(--branco)}
 
 /* Contato */
 .contato{padding:30px 20px 4px}
@@ -246,11 +254,11 @@ main{padding-bottom:10px}
           <li><a href="https://www.ifood.com.br/delivery/vila-velha-es/maledita-pizzeria-castanheiras-praia-da-costa/28fb9232-7583-4e60-83ec-774cd7b74adc"
                  data-evento="ifood_castanheiras" data-canal="ifood" data-unidade="castanheiras">
             <span class="nome">iFood Castanheiras</span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
           <li><a href="https://www.ifood.com.br/delivery/vila-velha-es/maledita-pizzeria-napoletana-praia-de-itaparica/3d3892c0-c1b8-4e33-9c21-0f499f06a51c"
                  data-evento="ifood_itaparica" data-canal="ifood" data-unidade="itaparica">
             <span class="nome">iFood Itaparica</span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
       </ul>
     </section>
 
@@ -260,11 +268,11 @@ main{padding-bottom:10px}
           <li><a href="https://cardapio.takeat.app/maleditacastanheiras"
                  data-evento="cardapio_castanheiras" data-canal="cardapio" data-unidade="castanheiras">
             <span class="nome">Unidade Castanheiras</span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
           <li><a href="https://cardapio.takeat.app/maleditaitaparica"
                  data-evento="cardapio_itaparica" data-canal="cardapio" data-unidade="itaparica">
             <span class="nome">Unidade Itaparica</span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
       </ul>
     </section>
 
@@ -274,37 +282,37 @@ main{padding-bottom:10px}
           <li><a href="https://pedido.takeat.app/maleditacastanheiras"
                  data-evento="retirada_castanheiras" data-canal="retirada" data-unidade="castanheiras">
             <span class="nome">Retirada em Castanheiras</span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
           <li><a href="https://pedido.takeat.app/maleditaitaparica"
                  data-evento="retirada_itaparica" data-canal="retirada" data-unidade="itaparica">
             <span class="nome">Retirada em Itaparica</span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
       </ul>
     </section>
 
     <section class="bloco" aria-labelledby="t-contato">
       <h2 id="t-contato">Fale conosco</h2>
       <ul class="lista">
-          <li><a href="https://wa.me/5527993128867" data-wa="5527993128867"
+          <li><a href="https://wa.me/5527993128867" data-wa="5527993128867" aria-label="WhatsApp da Central Maledita, (27) 99312-8867"
                  data-evento="whatsapp_central" data-canal="whatsapp" data-unidade="geral">
-            <span class="nome">Central Maledita<small>WhatsApp · (27) 99312-8867</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
-          <li><a href="https://wa.me/5527996945837" data-wa="5527996945837"
+            <span class="nome">Central Maledita<small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg>(27) 99312-8867</small></span>
+            <span class="acoes"><span class="seta bt-wa" style="width:46px;height:46px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg></span></span></a></li>
+          <li><a href="https://wa.me/5527996945837" data-wa="5527996945837" aria-label="WhatsApp da Castanheiras, (27) 99694-5837"
                  data-evento="whatsapp_castanheiras" data-canal="whatsapp" data-unidade="castanheiras">
-            <span class="nome">Castanheiras · WhatsApp<small>(27) 99694-5837</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
-          <li><a href="tel:+552731417249"
+            <span class="nome">Castanheiras<small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg>(27) 99694-5837</small></span>
+            <span class="acoes"><span class="seta bt-wa" style="width:46px;height:46px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg></span></span></a></li>
+          <li><a href="tel:+552731417249" aria-label="Ligar para a Castanheiras, (27) 3141-7249"
                  data-evento="telefone_castanheiras" data-canal="telefone" data-unidade="castanheiras">
-            <span class="nome">Castanheiras · Telefone<small>(27) 3141-7249</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
-          <li><a href="https://wa.me/552735346465" data-wa="552735346465"
-                 data-evento="whatsapp_itaparica" data-canal="whatsapp" data-unidade="itaparica">
-            <span class="nome">Itaparica · WhatsApp<small>(27) 3534-6465</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
-          <li><a href="tel:+552735346465"
-                 data-evento="telefone_itaparica" data-canal="telefone" data-unidade="itaparica">
-            <span class="nome">Itaparica · Telefone<small>(27) 3534-6465</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="nome">Castanheiras<small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>(27) 3141-7249</small></span>
+            <span class="acoes"><span class="seta bt-tel" style="width:46px;height:46px"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span></span></a></li>
+          <li><div class="cartao">
+            <span class="nome">Itaparica<small><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>(27) 3534-6465</small></span>
+            <span class="acoes">
+              <a class="bt-wa" href="https://wa.me/552735346465" data-wa="552735346465" aria-label="WhatsApp da Itaparica, (27) 3534-6465"
+                 data-evento="whatsapp_itaparica" data-canal="whatsapp" data-unidade="itaparica"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 8.3c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .4-.1.6l-.5.6c-.1.1-.1.3 0 .5.6 1.1 1.5 2 2.6 2.6.2.1.4.1.5 0l.6-.6c.2-.2.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.5c0 .3-.1.7-.6.9-.5.3-1.4.5-2.6.1-1.3-.4-2.9-1.6-3.9-2.9-1-1.3-1.4-2.5-1.3-3.4z" fill="currentColor"/></svg></a>
+              <a class="bt-tel" href="tel:+552735346465" aria-label="Ligar para a Itaparica, (27) 3534-6465"
+                 data-evento="telefone_itaparica" data-canal="telefone" data-unidade="itaparica"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true" class=""><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></a>
+            </span></div></li>
       </ul>
     </section>
 
@@ -314,11 +322,11 @@ main{padding-bottom:10px}
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Maledita%20Pizzeria%20Napoletana%2C%20R.%20Rio%20Branco%2C%2097%2C%20Praia%20da%20Costa%2C%20Vila%20Velha%20-%20ES"
                  data-evento="mapa_castanheiras" data-canal="mapa" data-unidade="castanheiras">
             <span class="nome">Maledita Castanheiras<small>R. Rio Branco, 97 · Praia da Costa · Vila Velha/ES</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
           <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Maledita%20Pizzeria%20Napoletana%2C%20Av.%20Saturnino%20Rangel%20Mauro%2C%20680%2C%20Praia%20de%20Itaparica%2C%20Vila%20Velha%20-%20ES"
                  data-evento="mapa_itaparica" data-canal="mapa" data-unidade="itaparica">
             <span class="nome">Maledita Itaparica<small>Av. Saturnino Rangel Mauro, 680 · Praia de Itaparica · Vila Velha/ES</small></span><span class="pontos"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></a></li>
+            <span class="seta"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12M12 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></a></li>
       </ul>
     </section>
   </main>
