@@ -121,10 +121,10 @@
   }
 
   /* ---------- WhatsApp com mensagem pré-preenchida ---------- */
-  var wa = $('#link-whatsapp');
-  if (wa && C.WHATSAPP_NUMERO) {
-    wa.href = 'https://wa.me/' + C.WHATSAPP_NUMERO + (C.WHATSAPP_TEXTO ? '?text=' + encodeURIComponent(C.WHATSAPP_TEXTO) : '');
-  }
+  // Vale para todos os WhatsApp do bloco "Fale conosco" (central e unidades): número em data-wa
+  document.querySelectorAll('a[data-wa]').forEach(function (wa) {
+    wa.href = 'https://wa.me/' + wa.getAttribute('data-wa') + (C.WHATSAPP_TEXTO ? '?text=' + encodeURIComponent(C.WHATSAPP_TEXTO) : '');
+  });
 
   /* ---------- Origem da visita: UTMs de entrada (bio, stories, anúncio) ---------- */
   var CHAVES = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -207,9 +207,9 @@
   if (temMedicao) { if (c === 'aceito') ligarMedicao(); else if (c === null) mostrarAviso(true); }
 
   /* ---------- Eventos de clique ----------
-     Nome do evento = canal_unidade (reserva_castanheiras, ifood_itaparica, whatsapp...).
+     Nome do evento = canal_unidade (reserva_castanheiras, ifood_itaparica, whatsapp_central, telefone_itaparica...).
      Pixel: evento padrão da Meta por canal + parâmetros. */
-  var PADRAO_META = { reserva: 'Schedule', ifood: 'InitiateCheckout', retirada: 'InitiateCheckout', cardapio: 'ViewContent', whatsapp: 'Contact', mapa: 'FindLocation' };
+  var PADRAO_META = { reserva: 'Schedule', ifood: 'InitiateCheckout', retirada: 'InitiateCheckout', cardapio: 'ViewContent', whatsapp: 'Contact', telefone: 'Contact', mapa: 'FindLocation' };
 
   function registrar(a) {
     var ev = a.getAttribute('data-evento'), canal = a.getAttribute('data-canal'), unid = a.getAttribute('data-unidade');

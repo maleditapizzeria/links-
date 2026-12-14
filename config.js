@@ -25,7 +25,7 @@ window.MALE_CONFIG = {
   HORARIO_FIM_DE_SEMANA: '18h30 às 23h',      // sábado e domingo: A CONFIRMAR com a Jenni (ex.: '18h30 às 23h')
 
   /* ---------- 4. WHATSAPP ---------- */
-  WHATSAPP_NUMERO: '5527993128867',
+  WHATSAPP_NUMERO: '5527993128867', // Central Maledita (os números das unidades ficam no index.html, em data-wa)
   WHATSAPP_TEXTO: 'Oi, Male! Vim pela página de links.', // mensagem pré-preenchida (aprovada pela Jessika em 13/12/2026)
 
   /* ---------- 5. PROMOÇÕES (semana nova, a partir de 04/01/2027) ---------- */
