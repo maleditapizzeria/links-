@@ -200,6 +200,13 @@ main{padding-bottom:10px}
 .horario .dias span{text-align:right}
 .horario .hora{margin-top:14px !important;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;font-size:17px}
 
+/* Aviso de fim de ano (dentro do horário; some sozinho em data-ate) */
+.horario .fim-de-ano{margin-top:16px;background:var(--nevoa);color:var(--azul);border-radius:16px;padding:18px 18px 16px}
+.horario .fim-de-ano h3{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;text-transform:uppercase}
+.horario .fim-de-ano .dias li{border-color:rgba(24,73,103,.3)}
+.horario .novos-dias{margin-top:26px;font-weight:700;font-size:16px}
+.horario .fim-de-ano .volta{font-size:14px;line-height:1.45}
+
 /* Rodapé */
 .rodape{padding:34px 20px 120px;text-align:center;color:var(--nevoa);font-size:13px}
 .rodape img.mao{width:44px;margin:0 auto 10px}
@@ -342,6 +349,15 @@ main{padding-bottom:10px}
     </section>
     <section class="bloco horario" aria-labelledby="t-horario">
       <h2 id="t-horario">Horário de funcionamento</h2>
+      <div class="fim-de-ano" data-ate="2027-01-03">
+        <h3>No fim de ano</h3>
+        <ul class="dias">
+          <li><b>24 e 25/12</b><span>As duas fechadas</span></li>
+          <li><b>31/12 e 01/01</b><span>As duas fechadas</span></li>
+        </ul>
+        <p class="volta">Voltamos nos sábados, 26/12 e 02/01, às 18h30.</p>
+      </div>
+      <p class="novos-dias" data-ate="2027-01-04">A partir de 04/01: novos dias de funcionamento</p>
       <p class="frase">A Maledita nunca fecha.</p>
       <ul class="dias">
         <li><b>Segunda</b><span>Apenas Castanheiras aberta</span></li>
