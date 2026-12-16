@@ -147,6 +147,29 @@
   }
   var ORIGEM = lerOrigem();
 
+  /* ---------- Repasse da origem para a reserva (Dionísio) e para o cardápio e a retirada (Takeat) ----------
+     UTMs vão sempre (dizem só qual campanha trouxe a visita). O fbclid, que identifica o clique no anúncio,
+     só é guardado e repassado depois do aceite de cookies. iFood, mapa e WhatsApp não recebem nada. */
+  var REPASSA = /(^|\.)(reservation-dionisio-crm\.web\.app|takeat\.app)$/;
+  function repassarOrigem() {
+    var fb = '';
+    if (medindo) {
+      fb = (new URLSearchParams(location.search).get('fbclid') || '').slice(0, 500);
+      try {
+        if (fb) sessionStorage.setItem('male_fbclid', fb);
+        else fb = sessionStorage.getItem('male_fbclid') || '';
+      } catch (e) {}
+    }
+    document.querySelectorAll('a[data-evento]').forEach(function (a) {
+      var u;
+      try { u = new URL(a.href); } catch (e) { return; }
+      if (!REPASSA.test(u.hostname)) return;
+      CHAVES.forEach(function (k) { if (ORIGEM[k]) u.searchParams.set(k, ORIGEM[k]); });
+      if (fb) u.searchParams.set('fbclid', fb);
+      a.href = u.href;
+    });
+  }
+
   /* ---------- Consentimento (LGPD) ---------- */
   var CHAVE = 'male_consentimento_v1', UM_ANO = 365 * 864e5;
   function lerConsent() {
@@ -161,12 +184,14 @@
     gtm: /^GTM-[A-Z0-9]{4,}$/.test(C.GTM_ID || '')
   };
   var medindo = false;
+  repassarOrigem();
 
   function script(src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); }
 
   function ligarMedicao() {
     if (medindo) return;
     medindo = true;
+    repassarOrigem(); // agora com o fbclid
     window.gtag('consent', 'update', { ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     if (ok.gtm) {
       window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
@@ -196,6 +221,7 @@
   $('#recusar') && $('#recusar').addEventListener('click', function () {
     var estava = medindo;
     gravarConsent('recusado'); mostrarAviso(false);
+    try { sessionStorage.removeItem('male_fbclid'); } catch (e) {}
     if (estava) { // revogou depois de aceitar: desliga e recarrega sem as ferramentas
       window.gtag('consent', 'update', { ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
       if (window.fbq) window.fbq('consent', 'revoke');
