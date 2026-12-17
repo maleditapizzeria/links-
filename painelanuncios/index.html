@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Anúncios da Male</title>
+<link rel="icon" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<style>
+/* A página não traz nenhum número: tudo chega da função painel-anuncios, depois da senha. */
+@font-face{font-family:MD;src:url(../assets/display.woff);font-display:swap}
+@font-face{font-family:MM;src:url(../assets/mono-regular.woff);font-display:swap}
+@font-face{font-family:MM;font-weight:700;src:url(../assets/mono-bold.woff);font-display:swap}
+:root{color-scheme:light;--az:#184967;--co:#dc5960;--ve:#0d8c7f;--ne:#c0cfd8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:#143f59;font:16px/1.5 MM,"Courier New",monospace;overflow-x:clip}
+section,header,footer{padding:clamp(28px,4vw,56px) max(5vw,16px)}.w{max-width:1120px;margin:auto}
+header,footer,#entrar{background:var(--az);color:#fff}
+h1,h2,.big{font-family:MD,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1;margin:0;letter-spacing:.5px}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(32px,4.5vw,44px);margin-bottom:10px}h3{font-size:16px;margin:0}
+p{margin:0 0 10px;max-width:68ch}.q{font-size:14px;margin:2px 0 0}
+button,input{font:inherit}button{min-height:48px;padding:0 22px;border-radius:8px;border:2px solid #fff;background:#fff;color:var(--az);font-weight:700;cursor:pointer}
+button.l{background:transparent;color:#fff}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #f2b8bb;outline-offset:2px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:34px}.top img{width:210px;height:auto;display:block}.bts{display:flex;gap:10px}
+header p{margin-top:14px}#aviso{background:#fff;color:#143f59;padding:12px 16px;border-radius:8px}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px;border-top:2px solid var(--ne);padding-top:20px}.big{font-size:clamp(34px,5vw,58px);white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin-top:22px}
+.bar{height:14px;margin:8px 0 6px}.bar i{display:block;height:100%;border-radius:0 4px 4px 0}.k{background:var(--co)}.t{background:var(--az)}.o{background:var(--ve)}
+.n{margin:0}.n b{font-size:20px}.n span{display:inline-block;margin-right:12px;font-size:14px}
+.ne{background:#e6edf1}ul{list-style:none;margin:22px 0 0;padding:0}
+.cr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 36px}.cr li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px}.cr img,.cr .sem{width:96px;height:120px;object-fit:cover;border-radius:6px;background:var(--ne)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 0;border-top:1px solid #9fb3bf}thead th{font-size:14px;border:0}tbody th{font-weight:400}th+th,td{text-align:right}.tb td{font-size:20px;font-weight:700}.tb th+th{padding-left:14px}
+.on{margin:4px 0 10px}
+#entrar{min-height:100vh;display:grid;place-items:center}#entrar form{width:min(360px,100%);display:grid;gap:14px}#entrar img{width:230px;height:auto;margin-bottom:14px}
+#entrar input{min-height:48px;padding:0 14px;border:0;border-radius:8px;font-size:16px;color:#143f59;background:#fff;width:100%}#entrar p{margin:0}
+@media(max-width:700px){.tb thead th{font-size:12px}.k4{grid-template-columns:1fr 1fr}.g2,.cr{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<section id="entrar" hidden><form id="f">
+  <img src="../assets/logo-horizontal-640.png" alt="Maledita Pizzeria Napoletana">
+  <h1>Anúncios da Male</h1>
+  <label for="usuario">Usuário</label>
+  <input id="usuario" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+  <label for="senha">Senha</label>
+  <input id="senha" type="password" autocomplete="current-password" required>
+  <button id="bEntrar">Entrar</button>
+  <p id="erro" role="alert"></p>
+</form></section>
+
+<div id="app" hidden>
+<header><div class="w">
+  <div class="top"><img src="../assets/logo-horizontal-640.png" alt="Maledita Pizzeria Napoletana"><div class="bts"><button id="bAt" type="button">Atualizar</button><button id="bSair" type="button" class="l">Sair</button></div></div>
+  <h1>Anúncios da Male</h1>
+  <p id="quando" aria-live="polite"></p><p id="aviso" role="alert" hidden></p>
+  <div class="k4" id="kpi"></div>
+</div></header>
+<main id="m"></main>
+<footer><div class="w"><p class="q">Fonte: Gerenciador de Anúncios e Pixel da Meta. A Meta pode ajustar os números do dia nas horas seguintes.</p></div></footer>
+</div>
+<script>
+{
+const API = window.API_LOCAL || 'https://hehgkrbhtgvbpmhofjzh.supabase.co/functions/v1/painel-anuncios';
+const CHAVE = 'male-anuncios-token', $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, c = 0) => Number(v).toLocaleString('pt-BR', {minimumFractionDigits: c, maximumFractionDigits: c});
+const rs = (v, c = 2) => 'R$ ' + num(v, c);
+const data = (iso, o) => new Intl.DateTimeFormat('pt-BR', {timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', ...o}).format(new Date(iso));
+const dia = d => d.slice(8) + '/' + d.slice(5, 7);
+const conta = (v, um, varios) => `<b>${num(v)}</b> ${v === 1 ? um : varios}`;
+const UN = [['Castanheiras', 'k', 'Praia da Costa'], ['Itaparica', 't', 'Praia de Itaparica']];
+const FORMATO = {reel: ['Reel', 'os reels'], foto: ['Foto', 'as fotos'], carrossel: ['Carrossel', 'os carrosséis']};
+const TEMA = {produto: 'A pizza', castanheiras: 'A Male Castanheiras', itaparica: 'A Male Itaparica'};
+const BOTOES = [['cardapio', 'Ver o cardápio presencial'], ['ifood', 'Pedir pelo iFood'], ['retirada', 'Pedir para retirar'], ['reserva', 'Reservas concluídas']];
+let token = localStorage.getItem(CHAVE) || '';
+
+async function api(rota, corpo) {
+  let r;
+  try {
+    r = await fetch(API + rota, {method: corpo ? 'POST' : 'GET', cache: 'no-store',
+      headers: {...(corpo ? {'Content-Type': 'application/json'} : {}), ...(token ? {Authorization: 'Bearer ' + token} : {})}, body: corpo ? JSON.stringify(corpo) : undefined});
+  } catch { throw new Error('Sem conexão com o painel. Confira a internet e tente de novo.'); }
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && rota !== '/login') sair();
+  if (!r.ok) throw new Error(d.erro || 'Algo deu errado. Tente de novo.');
+  return d;
+}
+function tela(app) { $('app').hidden = !app; $('entrar').hidden = app; }
+function sair() { token = ''; localStorage.removeItem(CHAVE); $('m').innerHTML = $('kpi').innerHTML = ''; tela(false); }
+
+function desenha(d) {
+  const T = d.total, soma = (l, k) => l.reduce((s, a) => s + a[k], 0);
+  $('quando').textContent = `Campanha no ar desde ${dia(d.inicio)}. Números de ${data(d.atualizado_em, {hour: '2-digit', minute: '2-digit'}).replace(', ', ' às ')}.`;
+  const mes = Math.abs(d.gasto_mes - T.gasto) > .01 ? `<div class="q">${rs(d.gasto_mes)} neste mês</div>` : '';
+  $('kpi').innerHTML = [[rs(T.gasto), 'investidos' + mes], [num(T.cliques), 'cliques para o site'], [T.cliques ? rs(T.gasto / T.cliques) : '–', 'por clique'], [num(T.pessoas), 'pessoas alcançadas']]
+    .map(([v, t]) => `<div><div class="big">${v}</div>${t}</div>`).join('');
+
+  const uni = UN.map(([u, c]) => { const l = d.anuncios.filter(a => a.unidade === u); return {u, c, g: soma(l, 'gasto'), q: soma(l, 'cliques')}; });
+  const mu = Math.max(1, ...uni.map(x => x.q));
+  const sUni = uni.map(x => `<div><h3>${x.u}</h3><div class="bar"><i class="${x.c}" style="width:${100 * x.q / mu}%"></i></div><p class="n">${conta(x.q, 'clique', 'cliques')} <span>${rs(x.g)} investidos</span> <span>${x.q ? rs(x.g / x.q) + ' por clique' : ''}</span></p></div>`).join('');
+
+  const sBot = BOTOES.map(([k, t]) => `<tr><th scope="row">${t}</th>${UN.map(([u]) => `<td>${num(d.botoes[k][u])}</td>`).join('')}</tr>`).join('');
+
+  const fm = Object.keys(FORMATO).map(k => { const l = d.anuncios.filter(a => a.formato === k); return {n: FORMATO[k][1], g: soma(l, 'gasto'), q: soma(l, 'cliques'), i: soma(l, 'exibicoes')}; }).filter(f => f.q && f.i >= 200);
+  let frase = '';
+  if (fm.length > 1) {
+    const mais = [...fm].sort((a, b) => b.q - a.q)[0], barato = [...fm].sort((a, b) => a.g / a.q - b.g / b.q)[0];
+    frase = mais === barato ? `Até agora, ${mais.n} trazem mais cliques (${num(mais.q)}) e também o clique mais barato (${rs(mais.g / mais.q)}).`
+      : `Até agora, ${mais.n} trazem mais cliques (${num(mais.q)}, a ${rs(mais.g / mais.q)} cada) e ${barato.n} trazem o clique mais barato (${rs(barato.g / barato.q)}).`;
+  }
+  const an = [...d.anuncios].sort((a, b) => b.cliques - a.cliques), ma = Math.max(1, ...an.map(a => a.cliques));
+  const sCr = an.map(a => {
+    const nome = `${FORMATO[a.formato]?.[0] || esc(a.formato)}${a.tema ? ' · ' + (TEMA[a.tema] || esc(a.tema)) : ''}`, c = a.unidade === 'Castanheiras' ? 'k' : a.unidade ? 't' : 'o';
+    const img = /^https:\/\//.test(a.miniatura || '') ? `<img src="${esc(a.miniatura)}" alt="${nome}" loading="lazy">` : '<div class="sem"></div>';
+    return `<li>${img}<div><h3>${nome}</h3>${a.unidade ? `<p class="q">Veiculado para ${a.unidade}</p>` : ''}<div class="bar"><i class="${c}" style="width:${100 * a.cliques / ma}%"></i></div><p class="n">${conta(a.cliques, 'clique', 'cliques')} <span>${a.cliques ? rs(a.gasto / a.cliques) + ' cada' : ''}</span> <span>${num(100 * a.cliques / a.exibicoes, 1)} a cada 100 exibições</span></p>${a.exibicoes < 200 ? '<p class="q">Apareceu pouco: ainda não dá para comparar.</p>' : ''}</div></li>`;
+  }).join('');
+
+  const publico = c => [c.raio_km ? `Até ${num(c.raio_km)} km da unidade` : '', c.idade_min ? `${c.idade_min} anos ou mais`.replace(' ou mais', c.idade_max && c.idade_max < 65 ? ` a ${c.idade_max}` : ' ou mais') : '', c.generos.length === 1 ? (c.generos[0] === 1 ? 'só homens' : 'só mulheres') : 'homens e mulheres'].filter(Boolean).join(', ');
+  const sPub = UN.map(([u, , bairro]) => { const l = d.conjuntos.filter(c => c.unidade === u); if (!l.length) return ''; const grupos = [...new Set(l.map(publico))];
+    return `<div><h3>${u} (${bairro})</h3><p class="on">${grupos.length === 1 ? grupos[0] + '.' : ''}</p><table><thead><tr><th>Período</th><th>Verba</th></tr></thead><tbody>${l.map(c => `<tr><th scope="row">${data(c.inicio)}${c.fim ? ' a ' + data(c.fim) : ' em diante'}${c.ligado ? '' : ' (pausado)'}${grupos.length > 1 ? `<div class="q">${publico(c)}</div>` : ''}</th><td>${rs(c.verba, c.verba % 1 ? 2 : 0)}${c.por_dia ? ' por dia' : ''}</td></tr>`).join('')}</tbody></table></div>`; }).join('');
+
+  $('m').innerHTML = `<section><div class="w"><h2>Cada Male</h2><div class="g2">${sUni}</div></div></section>
+<section class="ne"><div class="w"><h2>O que fizeram no site</h2><p>Só quem veio de um anúncio, desde ${dia(d.inicio_botoes)}.${BOTOES.every(([k]) => !d.botoes[k].Castanheiras && !d.botoes[k].Itaparica) ? " Ainda sem registros." : ""}</p><table class="tb"><thead><tr><th>Ação</th>${UN.map(([u]) => `<th>${u}</th>`).join('')}</tr></thead><tbody>${sBot}</tbody></table>
+<p class="q" style="margin-top:14px">O número real tende a ser maior: só entra aqui quem aceita os cookies e quem a Meta consegue ligar a um anúncio. Clicar no iFood ou na retirada não quer dizer que o pedido foi concluído.</p></div></section>
+<section><div class="w"><h2>Criativos</h2>${frase ? `<p>${frase}</p>` : ''}<p>Do anúncio com mais cliques ao com menos.</p><ul class="cr">${sCr}</ul></div></section>
+<section class="ne"><div class="w"><h2>Para quem aparece</h2><p>A Meta pode mostrar os anúncios também a pessoas com perfil parecido, quando vê chance de clique.</p><div class="g2">${sPub}</div></div></section>`;
+}
+
+async function carrega() {
+  const b = $('bAt'); b.disabled = true; b.textContent = 'Atualizando…'; $('aviso').hidden = true;
+  if (!$('kpi').innerHTML) $('quando').textContent = 'Buscando os números na Meta…';
+  try { desenha(await api('/numeros')); }
+  catch (e) {
+    if (token) { $('aviso').textContent = e.message; $('aviso').hidden = false; if (!$('kpi').innerHTML) $('quando').textContent = ''; }
+    else $('erro').textContent = e.message;
+  }
+  finally { b.disabled = false; b.textContent = 'Atualizar'; }
+}
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('erro').textContent = ''; $('bEntrar').disabled = true;
+  try { token = (await api('/login', {usuario: $('usuario').value, senha: $('senha').value})).token; localStorage.setItem(CHAVE, token); $('senha').value = ''; tela(true); carrega(); }
+  catch (err) { $('erro').textContent = err.message; }
+  finally { $('bEntrar').disabled = false; }
+});
+$('bAt').onclick = carrega;
+$('bSair').onclick = () => { api('/sair', {}).catch(() => {}); sair(); };
+if (token) { tela(true); carrega(); } else tela(false);
+}
+</script>
+</body>
+</html>
